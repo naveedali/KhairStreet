@@ -35,9 +35,13 @@ func setup(place_id: String) -> void:
 	string.antialiased = true
 	add_child(string)
 	var ground := preload("res://scripts/ground.gd").new()
-	ground.earth = data.get("ground", "") == "earth"
+	ground.surface = data.get("ground", "pavement")
 	ground.width = width
 	add_child(ground)
+	for thing: Array in data.get("scenery", []):
+		var sprite := Game.art(thing[0])
+		sprite.position = Vector2(thing[1], float(thing[2]) - sprite.texture.get_height() / 6.0)
+		add_child(sprite)
 	for sign: Array in data.get("signs", []):
 		_put_up_sign(sign[0], sign[1])
 	for spot_data: Dictionary in data.get("spots", []):

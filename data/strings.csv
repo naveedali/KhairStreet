@@ -114,3 +114,29 @@ PIECE_SEESAW,Seesaw
 PIECE_SAND,Sandpit
 PIECE_DOME,Climbing dome
 PIECE_TENT,Shady tent
+PLACE_PARK_LANE,Park Lane
+SIGN_PARK_LANE,Park Lane
+HELP_ROPE,Tie a new rope
+HELP_LOOK,Find his glasses
+HELP_SEEDS,Give seeds
+NEED_SWING_NAME,The broken swing
+NEED_SWING_SEE,"One rope has snapped, so nobody can play."
+NEED_SWING_OK,Whoosh! Hana is the first to try it.
+NEED_SWING_LEARN,Fixing something everyone shares is a gift to everyone.
+NEED_SWING_SOURCE,The rope cost 4 coins.
+NEED_SWING_NOT_WATER,Water won’t hold the seat up. What has snapped?
+NEED_SWING_NOT_FOOD,A swing isn’t hungry! What has snapped?
+NEED_BABA_NAME,Baba Rahim
+NEED_BABA_SEE,He pats his pockets and squints. “Where did I put them?”
+NEED_BABA_OK,"“There you are, my child! Now I can see your smile.”"
+NEED_BABA_LEARN,Being gentle with our elders is part of good character.
+NEED_BABA_SOURCE,Inspired by a hadith in Tirmidhi
+NEED_BABA_NOT_TOY,He chuckles. “I can’t even see it!” Look near his feet.
+NEED_BABA_NOT_CARRY,He has nothing to carry. Look near his feet.
+NEED_BIRDS_NAME,The sparrows
+NEED_BIRDS_SEE,They hop under an empty bird table.
+NEED_BIRDS_OK,More and more sparrows flutter down to eat.
+NEED_BIRDS_LEARN,Even the smallest creatures are in our care.
+NEED_BIRDS_SOURCE,The seeds cost 2 coins.
+NEED_BIRDS_NOT_TOY,"They hop around it, still looking for a meal."
+NEED_BIRDS_NOT_CARRY,"They flutter away, then come back to the empty table."

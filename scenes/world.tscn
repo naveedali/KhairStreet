@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/world.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/sky.tscn" id="2"]
 [ext_resource type="Texture2D" path="res://assets/art/street/masjid.svg" id="3"]
+[ext_resource type="Script" path="res://scripts/road.gd" id="21"]
 [ext_resource type="PackedScene" path="res://scenes/hero.tscn" id="5"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/build_panel.tscn" id="20"]
@@ -22,6 +23,9 @@ repeat_times = 5
 position = Vector2(420, 120)
 scale = Vector2(0.42, 0.42)
 texture = ExtResource("3")
+
+[node name="Road" type="Node2D" parent="."]
+script = ExtResource("21")
 
 [node name="Places" type="Node2D" parent="."]
 

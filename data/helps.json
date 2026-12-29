@@ -6,5 +6,8 @@
 	"toy": {"cost": 0},
 	"gift": {"cost": 5},
 	"bell": {"cost": 5},
-	"tree": {"cost": 5}
+	"tree": {"cost": 5},
+	"rope": {"cost": 4},
+	"look": {"cost": 0},
+	"seeds": {"cost": 2}
 }
