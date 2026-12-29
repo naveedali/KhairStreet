@@ -28,7 +28,8 @@ godot --headless res://tests/test_runner.tscn  # exits with 1 if anything fails
 | `scenes/`, `scripts/` | Screens and their behaviour |
 | `scripts/game.gd` | What the game remembers (autoloaded as `Game`) |
 
-Fonts: Baloo Bhaijaan 2, under the SIL Open Font License (`assets/fonts/OFL.txt`).
+Fonts: Baloo Bhaijaan 2, plus Noto Naskh Arabic cut down to honorifics such as ﷺ. Both use the SIL Open Font License
+(see `assets/fonts/`).
 
 ## How a helping moment works
 
