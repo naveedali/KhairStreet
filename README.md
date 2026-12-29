@@ -29,3 +29,14 @@ godot --headless res://tests/test_runner.tscn  # exits with 1 if anything fails
 | `scripts/game.gd` | What the game remembers (autoloaded as `Game`) |
 
 Fonts: Baloo Bhaijaan 2, under the SIL Open Font License (`assets/fonts/OFL.txt`).
+
+## How a helping moment works
+
+Each spot in `data/khair_street.json` lists its `choices` and the right `answer`. Prices are in `data/helps.json`.
+A wrong choice costs nothing and shows a clue (`NEED_<ID>_NOT_<HELP>` in `strings.csv`). A right one lights that
+spot's lantern and brightens the street. At least half of the street can always be helped with no coins.
+
+The game never awards points for reward from Allah, and has no leaderboard. The hadith lines are paraphrased and
+**must be checked by a scholar before release**.
+
+Progress is saved on the device only, in `user://progress.json`.
