@@ -8,7 +8,7 @@ func _ready() -> void:
 	%Hero.can_walk = false
 	for hero in _hero_buttons:
 		_hero_buttons[hero].pressed.connect(_choose.bind(hero))
-	%Play.pressed.connect(Game.go_to.bind("street"))
+	%Play.pressed.connect(Game.go_to.bind("world"))
 	_choose(Game.hero)
 	%Play.grab_focus()
 	_shape_panel()

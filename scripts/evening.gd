@@ -8,13 +8,25 @@ const COLOURS: Array[Color] = [Color("#d3ecf3"), Color("#ffe9b0"), Color("#fbd5d
 func _ready() -> void:
 	for i in MISSIONS.size():
 		%Missions.add_child(_card(MISSIONS[i], COLOURS[i]))
-	var all_done: bool = Game.helped_ids.size() >= Game.read_data("khair_street").spots.size()
+	var all_done := _everything_is_done()
 	%Next.text = "NEW_DAY" if all_done else "KEEP_EXPLORING"
 	%Next.pressed.connect(func() -> void:
 		if all_done:
 			Game.start_new_day()
-		Game.go_to("street"))
+		else:
+			Game.start_next_morning()
+		Game.go_to("world"))
 	_show_choice()
+
+
+func _everything_is_done() -> bool:
+	for id: String in Game.read_data("world").places:
+		var place := Game.read_data(id)
+		if not place.get("spots", []).all(func(spot: Dictionary) -> bool: return Game.has_helped(spot.id)):
+			return false
+		if not place.get("plots", []).all(func(plot: Dictionary) -> bool: return Game.is_built(plot.id)):
+			return false
+	return true
 
 
 func _choose(mission: String) -> void:
@@ -25,7 +37,7 @@ func _choose(mission: String) -> void:
 
 func _show_choice() -> void:
 	var chosen := Game.mission != ""
-	%Heading.text = "EVENING_CHOSEN_TITLE" if chosen else tr("EVENING_TITLE").format({"n": Game.helped_ids.size()})
+	%Heading.text = "EVENING_CHOSEN_TITLE" if chosen else tr("EVENING_TITLE").format({"n": Game.helped_ids.size() + Game.plots.keys().filter(Game.is_built).size()})
 	%Message.text = "EVENING_CHOSEN" if chosen else "EVENING_ASK"
 	for card: Button in %Missions.get_children():
 		card.set_pressed_no_signal(card.name == Game.mission)

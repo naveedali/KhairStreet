@@ -1,14 +1,14 @@
 [gd_scene load_steps=7 format=3]
 
-[ext_resource type="Script" path="res://scripts/street.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/sky.tscn" id="2"]
 [ext_resource type="Texture2D" path="res://assets/art/street/masjid.svg" id="3"]
-[ext_resource type="Script" path="res://scripts/ground.gd" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/hero.tscn" id="5"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/build_panel.tscn" id="20"]
 [ext_resource type="PackedScene" path="res://scenes/help_panel.tscn" id="7"]
 
-[node name="Street" type="Node2D"]
+[node name="World" type="Node2D"]
 script = ExtResource("1")
 
 [node name="Sky" parent="." instance=ExtResource("2")]
@@ -16,30 +16,14 @@ script = ExtResource("1")
 [node name="Far" type="Parallax2D" parent="."]
 scroll_scale = Vector2(0.4, 1)
 repeat_size = Vector2(900, 0)
-repeat_times = 3
+repeat_times = 5
 
 [node name="Masjid" type="Sprite2D" parent="Far"]
 position = Vector2(420, 120)
 scale = Vector2(0.42, 0.42)
 texture = ExtResource("3")
 
-[node name="Houses" type="Node2D" parent="."]
-
-[node name="Lanterns" type="Node2D" parent="."]
-
-[node name="String" type="Line2D" parent="Lanterns"]
-width = 2.5
-default_color = Color(0.1216, 0.2941, 0.3725, 1)
-antialiased = true
-
-[node name="Ground" type="Node2D" parent="."]
-script = ExtResource("4")
-
-[node name="Spots" type="Node2D" parent="."]
-
-[node name="Litter" type="Node2D" parent="."]
-
-[node name="Mood" type="CanvasModulate" parent="."]
+[node name="Places" type="Node2D" parent="."]
 
 [node name="Hero" parent="." instance=ExtResource("5")]
 
@@ -48,3 +32,5 @@ script = ExtResource("4")
 [node name="Hud" parent="." instance=ExtResource("6")]
 
 [node name="HelpPanel" parent="." instance=ExtResource("7")]
+
+[node name="BuildPanel" parent="." instance=ExtResource("20")]

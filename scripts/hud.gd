@@ -34,20 +34,27 @@ func hide_note() -> void:
 	_note.hide()
 
 
-func show_progress(lit: int, all: int) -> void:
-	%Progress.text = tr("LANTERNS").format({"lit": lit, "all": all})
-	%Evening.visible = lit > 0
+func show_progress(place: String, done: int, all: int) -> void:
+	%Progress.text = tr("PLACE_PROGRESS").format({"place": place, "done": done, "all": all})
+
+
+func offer_evening(offered: bool) -> void:
+	%Evening.visible = offered
 
 
 func offer_cleaning(offered: bool) -> void:
 	%Clean.visible = offered
 
 
-func offer_look(offered: bool) -> void:
-	_look.visible = offered
+## Shows a button inviting the child to look closer. An empty text hides it.
+func offer_look(invitation: String) -> void:
+	_look.visible = invitation != ""
+	if _look.text != invitation and invitation != "":
+		_look.text = invitation
+		_look.reset_size()
 
 
-## Puts the "What's wrong?" button just above a point on screen.
+## Puts that button just above a point on screen.
 func place_look(point: Vector2) -> void:
 	var view := get_viewport().get_visible_rect().size
 	_look.position = Vector2(clampf(point.x - _look.size.x / 2.0, 8.0, view.x - _look.size.x - 8.0), maxf(point.y - _look.size.y, 76.0))

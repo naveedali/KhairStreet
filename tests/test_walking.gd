@@ -13,8 +13,8 @@ func test_place_file_matches_art() -> void:
 
 
 func test_holding_an_arrow_walks_and_releasing_stops() -> void:
-	var street := open("street")
-	var hero: Hero = street.hero
+	var world := open("world")
+	var hero: Hero = world.hero
 	var start := hero.position.x
 	hero.hold(1.0)
 	await wait_until(func() -> bool: return hero.position.x > start + 100.0)
@@ -28,7 +28,7 @@ func test_holding_an_arrow_walks_and_releasing_stops() -> void:
 
 
 func test_walk_to_arrives_exactly_once() -> void:
-	var hero: Hero = open("street").hero
+	var hero: Hero = open("world").hero
 	var arrivals := []
 	hero.walk_to(700.0, func() -> void: arrivals.append(hero.position.x))
 	await wait_until(func() -> bool: return not arrivals.is_empty())
@@ -38,7 +38,7 @@ func test_walk_to_arrives_exactly_once() -> void:
 
 
 func test_changing_direction_cancels_the_errand() -> void:
-	var hero: Hero = open("street").hero
+	var hero: Hero = open("world").hero
 	var arrivals := []
 	hero.walk_to(900.0, func() -> void: arrivals.append(1))
 	await get_tree().physics_frame
@@ -51,11 +51,11 @@ func test_changing_direction_cancels_the_errand() -> void:
 	check(not hero.is_walking(), "hero kept walking")
 
 
-func test_hero_and_camera_stay_inside_the_street() -> void:
-	var street := open("street")
-	var hero: Hero = street.hero
+func test_hero_and_camera_stay_inside_the_world() -> void:
+	var world := open("world")
+	var hero: Hero = world.hero
 	hero.walk_to(99999.0)
 	await wait_until(func() -> bool: return not hero.is_walking(), 20.0)
-	check(is_equal_approx(hero.position.x, street.place.width - 60.0), "hero should stop at the end, got %s" % hero.position.x)
+	check(is_equal_approx(hero.position.x, world.width - 60.0), "hero should stop at the end, got %s" % hero.position.x)
 	var half: float = get_viewport().get_visible_rect().size.x / 2.0
-	check(street.camera.position.x + half <= street.place.width + 0.01, "camera looks past the end")
+	check(world.camera.position.x + half <= world.width + 0.01, "camera looks past the end")

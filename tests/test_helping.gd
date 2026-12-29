@@ -38,27 +38,27 @@ func test_giving_without_enough_coins_changes_nothing() -> void:
 
 func test_wrong_choice_gives_a_clue_and_costs_nothing() -> void:
 	Game.coins = 13
-	var street := open("street")
-	street.help_panel.open(street.spots.cat)
-	street.help_panel.choose("toy")
+	var world := open("world")
+	world.help_panel.open(world.stops.cat)
+	world.help_panel.choose("toy")
 	check_equal(Game.coins, 13, "coins")
-	check(street.help_panel.get_node("%Choices").visible, "choices should stay open")
-	check_equal(street.help_panel.get_node("%Message").text, "NEED_CAT_NOT_TOY", "clue")
+	check(world.help_panel.get_node("%Choices").visible, "choices should stay open")
+	check_equal(world.help_panel.get_node("%Message").text, "NEED_CAT_NOT_TOY", "clue")
 
 
 func test_visiting_everyone_lights_every_lantern() -> void:
 	Game.coins = 13
-	var street := open("street")
-	for id: String in street.spots:
-		street.visit(street.spots[id])
-		check(await wait_until(func() -> bool: return street.help_panel.visible), "never reached " + id)
-		street.help_panel.choose(street.spots[id].answer)
+	var world := open("world")
+	for id: String in world.places[0].stops:
+		world.visit(world.stops[id])
+		check(await wait_until(func() -> bool: return world.help_panel.visible), "never reached " + id)
+		world.help_panel.choose(world.stops[id].answer)
 		check(Game.has_helped(id), "could not help " + id)
-		street.help_panel.close()
+		world.help_panel.close()
 	check_equal(Game.coins, 0, "coins left")
-	check(street._everyone_helped(), "some lanterns are dark")
-	check(street.nearby == null, "still offering to help someone")
-	check(street.cat.visible, "the cat should be following")
+	check(world.places[0].done() == 6, "some lanterns are dark")
+	check(world.nearby == null or world.nearby is Plot, "still offering to help someone")
+	check(world.cat.visible, "the cat should be following")
 
 
 func test_progress_survives_a_restart() -> void:
@@ -88,4 +88,6 @@ func test_evening_offers_a_new_day_only_when_all_is_done() -> void:
 	Game.helped_ids.assign(["plant"])
 	check_equal(open("evening").get_node("%Next").text, "KEEP_EXPLORING", "button part way")
 	Game.helped_ids.assign(["plant", "cat", "boy", "bags", "door", "tree"])
+	check_equal(open("evening").get_node("%Next").text, "KEEP_EXPLORING", "button before building")
+	Game.plots = {"garden": ["veg", "veg", "veg", "veg"], "play": ["tent", "tent", "tent", "tent"]}
 	check_equal(open("evening").get_node("%Next").text, "NEW_DAY", "button at the end")

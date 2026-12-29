@@ -1,0 +1,9 @@
+{
+	"cost": 2,
+	"bonus": 5,
+	"spots": 4,
+	"pieces": {
+		"garden": ["flowers", "fruit", "veg", "bath", "bench"],
+		"play": ["slide", "seesaw", "sand", "dome", "tent"]
+	}
+}

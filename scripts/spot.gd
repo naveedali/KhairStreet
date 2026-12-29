@@ -1,12 +1,8 @@
 class_name Spot
-extends Node2D
+extends Stop
 ## Someone or something on the street. Shows a "before" and an "after" picture.
 ## A spot that walks away afterwards also has a "gone" picture.
 
-const BASELINE := 432.0
-
-var id := ""
-var stand_off := 114.0
 var choices: Array[String] = []
 var answer := ""
 
@@ -44,14 +40,13 @@ func show_gone() -> void:
 		_gone.show()
 
 
-## How tall the picture is, for placing things above it.
+func is_done() -> bool:
+	return Game.has_helped(id)
+
+
 func height() -> float:
-	var picture := _after if Game.has_helped(id) or _before == null else _before
+	var picture := _after if is_done() or _before == null else _before
 	return picture.texture.get_height() * picture.scale.y
-
-
-func holds(point: Vector2) -> bool:
-	return Rect2(position.x - 62.0, BASELINE - maxf(height(), 110.0), 124.0, maxf(height(), 110.0)).has_point(point)
 
 
 func _picture(state: String) -> Sprite2D:
