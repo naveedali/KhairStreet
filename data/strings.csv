@@ -58,7 +58,7 @@ HELP_BELL,Ring and tell all
 HELP_TREE,Plant a tree
 COST_FREE,Free
 COST_COINS,{n} coins
-NOT_ENOUGH_COINS,That needs {cost} coins and you have {have}. Earn more first.
+NOT_ENOUGH_COINS,That needs {cost} coins and you have {have}. Cleaning the street earns some.
 WHATS_WRONG,What’s wrong?
 KEEP_GOING,Keep going
 BACK_TO_STREET,Back to the street
@@ -78,3 +78,11 @@ MISSION_SMILE,Smile and say salam to three people
 MISSION_HOME,Tidy one room without being asked
 KEEP_EXPLORING,Keep exploring
 NEW_DAY,Start a new day
+CLEAN_STREET,Clean the street
+CLEANING_TASK,Tap the litter to put it in the bin
+CLEANING_DONE,The path is clear!
+CLEANING_LEARN,The Prophet ﷺ taught that clearing harm from a path is sadaqah.
+CLEANING_SOURCE,From a hadith in Bukhari and Muslim
+PAY_FOR_JOB,coins for the job
+PAY_BONUS,community bonus
+LEAVE,Leave

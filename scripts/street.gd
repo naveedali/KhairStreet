@@ -8,6 +8,7 @@ const HERO_Y := 522.0
 const CAT_Y := 512.0
 const STRING_Y := 96.0  ## Height of the lantern string.
 const SAG := 20.0
+const LITTER_REACH := 34.0
 const NEAR := 150.0  ## How close the hero must be to notice someone.
 const DULL := Color(0.80, 0.77, 0.73)  ## Tint of the street before anyone is helped.
 const HELP_ZOOM := 1.5
@@ -28,7 +29,7 @@ var _camera_tween: Tween
 
 
 func _ready() -> void:
-	place = Game.load_place(PLACE)
+	place = Game.read_data(PLACE)
 	_build()
 	hero.min_x = 50.0
 	hero.max_x = place.width - 60.0
@@ -39,6 +40,7 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_aim_camera)
 	hud.hint_pressed.connect(func() -> void: hud.show_note(_hint()))
 	hud.evening_pressed.connect(Game.go_to.bind("evening"))
+	hud.clean_pressed.connect(Game.go_to.bind("street_cleaning"))
 	hud.look_pressed.connect(func() -> void: visit(nearby))
 	help_panel.closed.connect(_leave_help)
 	Game.helped.connect(_on_helped)
@@ -70,6 +72,12 @@ func _build() -> void:
 		$Lanterns.add_child(lantern)
 		lanterns[spot.id] = lantern
 	_hang_string()
+	for piece: Array in place.litter:
+		var litter := Game.art("jobs/%s" % piece[0])
+		litter.position = Vector2(piece[1], piece[2])
+		litter.scale *= 0.42
+		litter.rotation = piece[1]
+		$Litter.add_child(litter)
 
 
 ## The string sags between lanterns.
@@ -94,6 +102,8 @@ func _refresh(animated := false) -> void:
 		lanterns[id].light(Game.has_helped(id))
 	if Game.has_helped("cat") and not help_panel.visible:
 		_let_cat_follow()
+	$Litter.visible = not Game.street_is_clean
+	hud.offer_cleaning(not Game.street_is_clean)
 	var tint := DULL.lerp(Color.WHITE, float(_lit()) / spots.size())
 	if animated:
 		create_tween().tween_property(mood, "color", tint, 0.8)
@@ -202,6 +212,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var at := get_global_mouse_position()
+		if $Litter.visible and $Litter.get_children().any(func(piece: Node2D) -> bool: return piece.position.distance_to(at) < LITTER_REACH):
+			Game.go_to("street_cleaning")
+			return
 		for id in spots:
 			if spots[id].holds(at):
 				visit(spots[id])

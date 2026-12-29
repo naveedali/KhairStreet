@@ -67,6 +67,13 @@ custom_minimum_size = Vector2(0, 50)
 text = "HOME"
 focus_mode = 0
 
+[node name="Clean" type="Button" parent="Safe/Layout/Top"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+text = "CLEAN_STREET"
+focus_mode = 0
+theme_type_variation = &"MainButton"
+
 [node name="Note" type="PanelContainer" parent="Safe/Layout"]
 unique_name_in_owner = true
 size_flags_horizontal = 4

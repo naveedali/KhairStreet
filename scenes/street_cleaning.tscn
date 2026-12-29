@@ -1,0 +1,174 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/street_cleaning.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/jobs/street_close_up.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/art/jobs/bin.svg" id="3"]
+[ext_resource type="Script" path="res://scripts/safe_area.gd" id="4"]
+
+[node name="StreetCleaning" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Litter" type="Control" parent="."]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Bin" type="TextureRect" parent="."]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = -190.0
+offset_right = -40.0
+offset_bottom = -20.0
+pivot_offset = Vector2(75, 170)
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+
+[node name="Count" type="Label" parent="Bin"]
+unique_name_in_owner = true
+offset_left = 40.0
+offset_top = 76.0
+offset_right = 110.0
+offset_bottom = 124.0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 24
+
+[node name="Safe" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4")
+
+[node name="Top" type="HBoxContainer" parent="Safe"]
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="Task" type="PanelContainer" parent="Safe/Top"]
+theme_type_variation = &"NotePanel"
+mouse_filter = 2
+
+[node name="Text" type="Label" parent="Safe/Top/Task"]
+text = "CLEANING_TASK"
+theme_override_font_sizes/font_size = 22
+
+[node name="Gap" type="Control" parent="Safe/Top"]
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Leave" type="Button" parent="Safe/Top"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+text = "LEAVE"
+
+[node name="Result" type="ColorRect" parent="."]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+color = Color(0.06, 0.137, 0.22, 0.55)
+
+[node name="Middle" type="CenterContainer" parent="Result"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Result/Middle"]
+custom_minimum_size = Vector2(600, 0)
+
+[node name="Lines" type="VBoxContainer" parent="Result/Middle/Card"]
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Done" type="Label" parent="Result/Middle/Card/Lines"]
+theme_type_variation = &"HeadLabel"
+theme_override_font_sizes/font_size = 36
+text = "CLEANING_DONE"
+horizontal_alignment = 1
+
+[node name="Coins" type="HBoxContainer" parent="Result/Middle/Card/Lines"]
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="PayBox" type="PanelContainer" parent="Result/Middle/Card/Lines/Coins"]
+theme_type_variation = &"GoldPanel"
+
+[node name="Lines" type="VBoxContainer" parent="Result/Middle/Card/Lines/Coins/PayBox"]
+theme_override_constants/separation = -8
+
+[node name="Pay" type="Label" parent="Result/Middle/Card/Lines/Coins/PayBox/Lines"]
+unique_name_in_owner = true
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 34
+
+[node name="What" type="Label" parent="Result/Middle/Card/Lines/Coins/PayBox/Lines"]
+text = "PAY_FOR_JOB"
+horizontal_alignment = 1
+
+[node name="BonusBox" type="PanelContainer" parent="Result/Middle/Card/Lines/Coins"]
+theme_type_variation = &"GoldPanel"
+
+[node name="Lines" type="VBoxContainer" parent="Result/Middle/Card/Lines/Coins/BonusBox"]
+theme_override_constants/separation = -8
+
+[node name="Bonus" type="Label" parent="Result/Middle/Card/Lines/Coins/BonusBox/Lines"]
+unique_name_in_owner = true
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 34
+
+[node name="What" type="Label" parent="Result/Middle/Card/Lines/Coins/BonusBox/Lines"]
+text = "PAY_BONUS"
+horizontal_alignment = 1
+
+[node name="Learn" type="Label" parent="Result/Middle/Card/Lines"]
+text = "CLEANING_LEARN"
+theme_type_variation = &"BodyLabel"
+horizontal_alignment = 1
+autowrap_mode = 2
+custom_minimum_size = Vector2(520, 0)
+
+[node name="Source" type="Label" parent="Result/Middle/Card/Lines"]
+text = "CLEANING_SOURCE"
+theme_type_variation = &"SmallLabel"
+horizontal_alignment = 1
+
+[node name="Collect" type="Button" parent="Result/Middle/Card/Lines"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 62)
+size_flags_horizontal = 4
+theme_type_variation = &"MainButton"
+text = "BACK_TO_STREET"

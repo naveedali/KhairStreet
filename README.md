@@ -40,3 +40,8 @@ The game never awards points for reward from Allah, and has no leaderboard. The 
 **must be checked by a scholar before release**.
 
 Progress is saved on the device only, in `user://progress.json`.
+
+## Jobs
+
+Cleaning the street pays 8 coins plus a community bonus of 5, once a day (`data/street_cleaning.json`). That is always
+enough to pay for every help on the street; a test fails if a price change ever breaks this.
