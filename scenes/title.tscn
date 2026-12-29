@@ -1,0 +1,175 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scripts/title.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/sky.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://assets/art/street/house_a.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/art/street/house_b.svg" id="4"]
+[ext_resource type="Texture2D" path="res://assets/art/street/house_c.svg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/art/street/house_d.svg" id="6"]
+[ext_resource type="Texture2D" path="res://assets/art/street/house_e.svg" id="7"]
+[ext_resource type="Script" path="res://scripts/ground.gd" id="8"]
+[ext_resource type="Texture2D" path="res://assets/art/people/boy_b.svg" id="9"]
+[ext_resource type="Texture2D" path="res://assets/art/people/bags_b.svg" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/hero.tscn" id="11"]
+[ext_resource type="Script" path="res://scripts/safe_area.gd" id="12"]
+[ext_resource type="Texture2D" path="res://assets/art/people/maryam_body.svg" id="13"]
+[ext_resource type="Texture2D" path="res://assets/art/people/abdullah_body.svg" id="14"]
+
+[sub_resource type="AtlasTexture" id="Maryam"]
+atlas = ExtResource("13")
+region = Rect2(48, 6, 204, 204)
+
+[sub_resource type="AtlasTexture" id="Abdullah"]
+atlas = ExtResource("14")
+region = Rect2(48, 6, 204, 204)
+
+[node name="Title" type="Control"]
+script = ExtResource("1")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sky" parent="." instance=ExtResource("2")]
+
+[node name="Scene" type="Control" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="World" type="Node2D" parent="Scene"]
+position = Vector2(-1000, -540)
+
+[node name="House1" type="Sprite2D" parent="Scene/World"]
+position = Vector2(-16, 130)
+scale = Vector2(0.333333, 0.333333)
+centered = false
+texture = ExtResource("3")
+
+[node name="House2" type="Sprite2D" parent="Scene/World"]
+position = Vector2(174, 84)
+scale = Vector2(0.333333, 0.333333)
+centered = false
+texture = ExtResource("4")
+
+[node name="House3" type="Sprite2D" parent="Scene/World"]
+position = Vector2(374, 160)
+scale = Vector2(0.333333, 0.333333)
+centered = false
+texture = ExtResource("5")
+
+[node name="House4" type="Sprite2D" parent="Scene/World"]
+position = Vector2(544, 114)
+scale = Vector2(0.333333, 0.333333)
+centered = false
+texture = ExtResource("6")
+
+[node name="House5" type="Sprite2D" parent="Scene/World"]
+position = Vector2(734, 146)
+scale = Vector2(0.333333, 0.333333)
+centered = false
+texture = ExtResource("7")
+
+[node name="House6" type="Sprite2D" parent="Scene/World"]
+position = Vector2(924, 84)
+scale = Vector2(0.333333, 0.333333)
+centered = false
+texture = ExtResource("4")
+
+[node name="Ground" type="Node2D" parent="Scene/World"]
+position = Vector2(-400, 0)
+script = ExtResource("8")
+
+[node name="Boy" type="Sprite2D" parent="Scene/World"]
+position = Vector2(560, 354.0)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("9")
+
+[node name="Bags" type="Sprite2D" parent="Scene/World"]
+position = Vector2(770, 354.0)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("10")
+
+[node name="Hero" parent="Scene/World" instance=ExtResource("11")]
+unique_name_in_owner = true
+position = Vector2(668, 522)
+scale = Vector2(1.1, 1.1)
+
+[node name="Wave" type="Polygon2D" parent="."]
+antialiased = true
+color = Color(0.8863, 0.702, 0.2353, 1)
+
+[node name="Side" type="Polygon2D" parent="."]
+antialiased = true
+color = Color(0.1216, 0.2941, 0.3725, 1)
+
+[node name="Safe" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("12")
+padding = 28
+
+[node name="Menu" type="VBoxContainer" parent="Safe"]
+custom_minimum_size = Vector2(340, 0)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_constants/separation = 9
+
+[node name="Name" type="Label" parent="Safe/Menu"]
+text = "GAME_TITLE"
+custom_minimum_size = Vector2(340, 0)
+autowrap_mode = 2
+theme_type_variation = &"TitleLabel"
+
+[node name="Tagline" type="Label" parent="Safe/Menu"]
+text = "TITLE_TAGLINE"
+custom_minimum_size = Vector2(340, 0)
+autowrap_mode = 2
+theme_type_variation = &"BodyLabel"
+theme_override_colors/font_color = Color(0.8902, 0.9451, 0.9451, 1)
+
+[node name="Who" type="Label" parent="Safe/Menu"]
+text = "TITLE_WHO"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="Heroes" type="HBoxContainer" parent="Safe/Menu"]
+theme_override_constants/separation = 12
+
+[node name="Maryam" type="Button" parent="Safe/Menu/Heroes"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 108)
+toggle_mode = true
+text = "HERO_MARYAM"
+theme_type_variation = &"HeroButton"
+icon = SubResource("Maryam")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="Abdullah" type="Button" parent="Safe/Menu/Heroes"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 108)
+toggle_mode = true
+text = "HERO_ABDULLAH"
+theme_type_variation = &"HeroButton"
+icon = SubResource("Abdullah")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="Play" type="Button" parent="Safe/Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(272, 62)
+size_flags_horizontal = 0
+text = "PLAY"
+theme_type_variation = &"MainButton"
+theme_override_font_sizes/font_size = 26
