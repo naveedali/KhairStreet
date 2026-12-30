@@ -2,7 +2,7 @@
 	"id": "our_ground",
 	"width": 1500,
 	"ground": "earth",
-	"hills": true,
+	"hills": [["#b9d8a4", 192]],
 	"backdrop": [
 		["houses_far", 60], ["houses_far", 560], ["houses_far", 1060]
 	],

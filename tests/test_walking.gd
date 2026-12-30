@@ -22,7 +22,7 @@ func test_saved_spot_in_a_place_survives_new_places_before_it() -> void:
 	Game.hero_x = 300.0
 	var world := open("world")
 	check_equal(world.place_at(world.hero.position.x).id, "our_ground", "place")
-	check_equal(world.hero.position.x - world.places[-1].position.x, 300.0, "distance into it")
+	check_equal(world.hero.position.x - world.place_at(world.hero.position.x).position.x, 300.0, "distance into it")
 
 
 func test_holding_an_arrow_walks_and_releasing_stops() -> void:
@@ -67,6 +67,7 @@ func test_changing_direction_cancels_the_errand() -> void:
 func test_hero_and_camera_stay_inside_the_world() -> void:
 	var world := open("world")
 	var hero: Hero = world.hero
+	hero.position.x = world.width - 600.0
 	hero.walk_to(99999.0)
 	await wait_until(func() -> bool: return not hero.is_walking(), 20.0)
 	check(is_equal_approx(hero.position.x, world.width - 60.0), "hero should stop at the end, got %s" % hero.position.x)

@@ -6,6 +6,7 @@ const HOUSE_FLOOR := 380.0
 const FAR_FLOOR := 362.0
 const STRING_Y := 96.0  ## Height of the lantern string.
 const SAG := 20.0
+const POLE_INSET := 8.0
 const LITTER_REACH := 34.0
 const DULL := Color(0.80, 0.77, 0.73)  ## Tint before anyone is helped.
 
@@ -23,8 +24,8 @@ func setup(place_id: String) -> void:
 	name = id.to_pascal_case()
 	var data := Game.read_data(id)
 	width = data.width
-	if data.get("hills", false):
-		_raise_hills()
+	for hill: Array in data.get("hills", []):
+		_raise_hill(Color(hill[0]), hill[1])
 	for far: Array in data.get("backdrop", []):
 		_stand(far, FAR_FLOOR)
 	for house: Array in data.get("houses", []):
@@ -62,7 +63,8 @@ func setup(place_id: String) -> void:
 		_litter.add_child(litter)
 	if not _lanterns.is_empty():
 		string.points = _string_points()
-		_put_up_pole(width - 8.0)
+		for x: float in [-POLE_INSET, width - POLE_INSET]:  # The first stands on the previous place's last.
+			_put_up_pole(x)
 	refresh()
 
 
@@ -115,7 +117,7 @@ func _stand(building: Array, floor_y: float) -> void:
 	add_child(sprite)
 
 
-## Holds up the end of the lantern string.
+## Holds up one end of the lantern string.
 func _put_up_pole(x: float) -> void:
 	var pole := Line2D.new()
 	pole.points = PackedVector2Array([Vector2(x, STRING_Y - 6.0), Vector2(x, 426.0)])
@@ -126,15 +128,15 @@ func _put_up_pole(x: float) -> void:
 
 
 ## Fills the view behind low buildings, up to the distant masjid.
-func _raise_hills() -> void:
+func _raise_hill(colour: Color, top: float) -> void:
 	var points := PackedVector2Array([Vector2(0.0, FAR_FLOOR)])
 	for x in range(0, int(width) + 1, 25):
-		points.append(Vector2(x, 192.0 + sin(x * 0.006) * 12.0))
+		points.append(Vector2(x, top + sin(x * 0.006 + top) * 12.0))
 	points.append(Vector2(width, FAR_FLOOR))
-	var hills := Polygon2D.new()
-	hills.polygon = points
-	hills.color = Color("#b9d8a4")
-	add_child(hills)
+	var hill_shape := Polygon2D.new()
+	hill_shape.polygon = points
+	hill_shape.color = colour
+	add_child(hill_shape)
 
 
 func _put_up_sign(text: String, x: float) -> void:
@@ -160,7 +162,7 @@ func _put_up_sign(text: String, x: float) -> void:
 
 ## The string sags between lanterns.
 func _string_points() -> PackedVector2Array:
-	var hooks: Array[float] = [0.0]
+	var hooks: Array[float] = [-POLE_INSET]
 	for stop_id in _lanterns:
 		hooks.append(_lanterns[stop_id].position.x)
 	hooks.append(width)
