@@ -88,6 +88,10 @@ func light(stop_id: String) -> void:
 		_lanterns[stop_id].light(true, true)
 
 
+func is_finished() -> bool:
+	return done() == stops.size()
+
+
 func done() -> int:
 	return stops.values().filter(func(stop: Stop) -> bool: return stop.is_done()).size()
 

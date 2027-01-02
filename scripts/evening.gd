@@ -8,7 +8,7 @@ const COLOURS: Array[Color] = [Color("#d3ecf3"), Color("#ffe9b0"), Color("#fbd5d
 func _ready() -> void:
 	for i in MISSIONS.size():
 		%Missions.add_child(_card(MISSIONS[i], COLOURS[i]))
-	var all_done := _everything_is_done()
+	var all_done := range(Game.stages.size()).all(Game.is_stage_finished)
 	%Next.text = "NEW_DAY" if all_done else "KEEP_EXPLORING"
 	%Next.pressed.connect(func() -> void:
 		if all_done:
@@ -17,16 +17,6 @@ func _ready() -> void:
 			Game.start_next_morning()
 		Game.go_to("world"))
 	_show_choice()
-
-
-func _everything_is_done() -> bool:
-	for id: String in Game.read_data("world").places:
-		var place := Game.read_data(id)
-		if not place.get("spots", []).all(func(spot: Dictionary) -> bool: return Game.has_helped(spot.id)):
-			return false
-		if not place.get("plots", []).all(func(plot: Dictionary) -> bool: return Game.is_built(plot.id)):
-			return false
-	return true
 
 
 func _choose(mission: String) -> void:

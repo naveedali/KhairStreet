@@ -57,6 +57,9 @@ func test_visiting_everyone_lights_every_lantern() -> void:
 		world.help_panel.choose(world.stops[id].answer)
 		check(Game.has_helped(id), "could not help " + id)
 		world.help_panel.close()
+		if world.place_at(world.hero.position.x).is_finished():
+			check(await wait_until(func() -> bool: return world.stage_card.visible), "no stage card after " + id)
+			world.stage_card.get_node("%Stay").pressed.emit()
 	check_equal(Game.coins, 0, "coins left")
 	for place: Place in world.places:
 		if place.id != "our_ground":

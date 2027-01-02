@@ -297,6 +297,18 @@ corner_radius_bottom_right = 36
 corner_radius_bottom_left = 36
 corner_detail = 12
 
+[sub_resource type="StyleBoxFlat" id="gate"]
+bg_color = Color(1, 0.8784, 0.5412, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.4196, 0.2471, 0.0941, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
 [resource]
 default_font = SubResource("bold")
 default_font_size = 18
@@ -411,3 +423,8 @@ SignPanel/base_type = &"PanelContainer"
 SignPanel/styles/panel = SubResource("sign")
 BannerPanel/base_type = &"PanelContainer"
 BannerPanel/styles/panel = SubResource("banner")
+GateLabel/base_type = &"Label"
+GateLabel/styles/normal = SubResource("gate")
+GateLabel/colors/font_color = Color(0.1216, 0.2941, 0.3725, 1)
+GateLabel/font_sizes/font_size = 24
+GateLabel/fonts/font = SubResource("heavy")

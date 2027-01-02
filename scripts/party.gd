@@ -14,6 +14,22 @@ func celebrate(words := "") -> void:
 		_show_banner(words, view)
 
 
+## The banner without the confetti.
+func announce(words: String) -> void:
+	_show_banner(words, get_viewport().get_visible_rect().size)
+
+
+## Fades the whole screen out, so the hero can move on unseen.
+func cover() -> void:
+	%Cover.show()
+	await create_tween().tween_property(%Cover, "modulate:a", 1.0, 0.35).from(0.0).finished
+
+
+func uncover() -> void:
+	await create_tween().tween_property(%Cover, "modulate:a", 0.0, 0.35).finished
+	%Cover.hide()
+
+
 func _show_banner(words: String, view: Vector2) -> void:
 	if _show:
 		_show.kill()

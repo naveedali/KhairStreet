@@ -37,6 +37,7 @@ func _ready() -> void:
 			suite.failures.clear()
 			_catcher.errors.clear()
 			Game.start_over()
+			Game.stage = Game.stages.size() - 1  # Tests can go anywhere unless they close stages themselves.
 			await suite.call(method.name)
 			suite.reset()
 			suite.failures.append_array(_catcher.errors)

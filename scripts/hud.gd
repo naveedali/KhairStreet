@@ -34,8 +34,8 @@ func hide_note() -> void:
 	_note.hide()
 
 
-func show_progress(place: String, done: int, all: int) -> void:
-	%Progress.text = tr("PLACE_PROGRESS").format({"place": place, "done": done, "all": all})
+func show_progress(stage: int, place: Place) -> void:
+	%Progress.text = tr("STAGE_PROGRESS").format({"n": stage, "place": place.title(), "done": place.done(), "all": place.stops.size()})
 
 
 func offer_evening(offered: bool) -> void:

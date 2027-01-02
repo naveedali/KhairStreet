@@ -1,5 +1,5 @@
 extends TestCase
-## Cheering, confetti and the banner for a finished place.
+## Cheering and confetti. Finished stages are in test_stages.gd.
 
 
 func _confetti(node: Node) -> int:
@@ -7,6 +7,7 @@ func _confetti(node: Node) -> int:
 
 
 func test_helping_someone_makes_the_hero_cheer() -> void:
+	Game.hero_x = 200.0
 	var world := open("world")
 	world._start_helping(world.stops.plant)
 	world.help_panel.choose("food")
@@ -28,35 +29,6 @@ func test_walking_away_ends_the_cheer() -> void:
 	await get_tree().physics_frame
 	check(not hero.is_cheering(), "still cheering while walking")
 	check("_body" in hero.get_node("Figure/Body").texture.resource_path, "arms stayed up")
-
-
-func test_finishing_a_place_shows_the_banner_once() -> void:
-	Game.helped_ids.assign(["swing", "baba"])
-	Game.coins = 2
-	var world := open("world")
-	var banner: Control = world.party.get_node("%Banner")
-	world._start_helping(world.stops.birds)
-	world.help_panel.choose("seeds")
-	check(not banner.visible, "the banner covered the helping moment")
-	world.help_panel.close()
-	check(banner.visible, "no banner for a finished place")
-	check("Park Lane" in world.party.get_node("%Words").text, "the banner does not name the place")
-	check(await wait_until(func() -> bool: return not banner.visible), "the banner never left")
-	world._start_helping(world.stops.plant)
-	world.help_panel.close()
-	check(not banner.visible, "the banner came back")
-
-
-func test_helping_the_very_last_one_gets_its_own_banner() -> void:
-	Game.plots = {"garden": ["veg", "veg", "veg", "veg"], "play": ["tent", "tent", "tent", "tent"]}
-	for spot in all_spots():
-		if spot.id != "hamza":
-			Game.helped_ids.append(spot.id)
-	var world := open("world")
-	world._start_helping(world.stops.hamza)
-	world.help_panel.choose("guide")
-	world.help_panel.close()
-	check_equal(world.party.get_node("%Words").text, tr("WORLD_FINISHED"), "banner")
 
 
 func test_swapping_a_piece_does_not_celebrate_again() -> void:

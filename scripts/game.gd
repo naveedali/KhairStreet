@@ -10,7 +10,7 @@ signal built(plot: String, spot: int)
 
 const HEROES: Array[String] = ["maryam", "abdullah"]
 const ART_SCALE := Vector2.ONE / 3.0  ## SVGs are imported at 3x so they stay sharp.
-const SAVE_VERSION := 2
+const SAVE_VERSION := 3
 
 var save_path := "user://progress.json"
 
@@ -23,6 +23,8 @@ var coins := 0:
 var helped_ids: Array[String] = []
 ## Pieces on each plot, by plot id. "" is an empty spot. These stay when a new day starts.
 var plots: Dictionary = {}
+## The furthest stage that is open, counting from 0. Each place in data/world.json is one stage.
+var stage := 0
 ## Gifts from friends already used for building today.
 var gifts_used := 0
 ## Whether the litter on Khair Street has been picked up today.
@@ -37,6 +39,7 @@ var is_new_morning := false
 
 var helps: Dictionary = _read_json("res://data/helps.json")
 var building: Dictionary = _read_json("res://data/building.json")
+var stages: Array = _read_json("res://data/world.json").places
 
 
 func _ready() -> void:
@@ -63,6 +66,7 @@ func give(id: String, help: String) -> bool:
 		return false
 	coins -= cost_of(help)
 	helped_ids.append(id)
+	_open_finished_stages()
 	_offer_work_if_needed()
 	save_progress()
 	helped.emit(id)
@@ -101,6 +105,7 @@ func build(plot: String, spot: int, piece: String) -> bool:
 		pieces[spot] = piece
 		if is_built(plot):
 			coins += int(building.bonus)
+		_open_finished_stages()
 		_offer_work_if_needed()
 	else:
 		pieces[spot] = piece
@@ -109,10 +114,38 @@ func build(plot: String, spot: int, piece: String) -> bool:
 	return true
 
 
+## The places the child can walk in: every stage up to the furthest open one.
+func open_places() -> Array:
+	return stages.slice(0, stage + 1)
+
+
+func is_stage_finished(number: int) -> bool:
+	var place := read_data(stages[number])
+	return place.get("spots", []).all(func(spot: Dictionary) -> bool: return has_helped(spot.id)) \
+			and place.get("plots", []).all(func(plot: Dictionary) -> bool: return is_built(plot.id))
+
+
+## Finishing the furthest stage opens the one after it.
+func _open_finished_stages() -> void:
+	while stage < stages.size() - 1 and is_stage_finished(stage):
+		stage += 1
+
+
+## For saves from before there were stages: everywhere the child has already been stays open.
+func _furthest_visited() -> int:
+	var furthest := maxi(0, stages.find(hero_place))
+	for number in stages.size():
+		var place := read_data(stages[number])
+		if place.get("spots", []).any(func(spot: Dictionary) -> bool: return has_helped(spot.id)) \
+				or place.get("plots", []).any(func(plot: Dictionary) -> bool: return pieces_in(plot.id).any(func(piece: String) -> bool: return piece != "")):
+			furthest = maxi(furthest, number)
+	return furthest
+
+
 ## The most expensive thing the child could still want to pay for.
 func dearest_need() -> int:
 	var dearest := 0
-	for place: String in read_data("world").places:
+	for place: String in open_places():
 		var data := read_data(place)
 		for spot: Dictionary in data.get("spots", []):
 			if not has_helped(spot.id):
@@ -150,7 +183,7 @@ func start_next_morning() -> void:
 	save_progress()
 
 
-## Everyone needs help again. What the child has built stays.
+## Everyone needs help again. What the child has built stays, and so do the open stages.
 func start_new_day() -> void:
 	coins = 0
 	helped_ids.clear()
@@ -169,6 +202,7 @@ func has_progress() -> bool:
 ## Forgets everything, as if the game had just been installed.
 func start_over() -> void:
 	plots.clear()
+	stage = 0
 	hero = HEROES[0]
 	start_new_day()
 	is_new_morning = false
@@ -187,6 +221,7 @@ func save_progress() -> void:
 		"helped": helped_ids,
 		"plots": plots,
 		"gifts_used": gifts_used,
+		"stage": stage,
 		"street_is_clean": street_is_clean,
 		"mission": mission,
 		"hero_place": hero_place,
@@ -217,6 +252,8 @@ func load_progress() -> void:
 	mission = str(saved.get("mission", ""))
 	hero_place = str(saved.get("hero_place", "khair_street"))
 	hero_x = float(saved.get("hero_x", -1.0))
+	stage = clampi(int(saved.get("stage", _furthest_visited())), 0, stages.size() - 1)
+	_open_finished_stages()
 	_offer_work_if_needed()
 
 

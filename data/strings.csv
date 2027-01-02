@@ -62,7 +62,7 @@ NOT_ENOUGH_COINS,That needs {cost} coins and you have {have}. Clean the street t
 WHATS_WRONG,What’s wrong?
 KEEP_GOING,Keep going
 BACK_TO_STREET,Back to the street
-PLACE_PROGRESS,{place}: {done} of {all}
+STAGE_PROGRESS,Stage {n}: {place} {done}/{all}
 HINT,Hint
 EVENING,Evening
 NOTE_ALL_HELPED,You helped everyone. Look what you did!
@@ -199,3 +199,12 @@ NEED_BRIDGE_NOT_WATER,There is plenty of water below! What is a bridge made of?
 PLACE_FINISHED,MashaAllah! {place} is shining!
 WORLD_FINISHED,MashaAllah! You helped everyone!
 NOTE_EARN_AGAIN,Your coins are running low. Clean the street to earn more!
+STAGE_NUMBER,Stage {n}
+STAGE_START,Stage {n}: {place}
+STAGE_COMPLETE,Stage {n} complete!
+STAGE_LAST_COMPLETE,You finished every stage!
+NEXT_STAGE,Next: {place}
+STAY_HERE,Stay here
+SEE_THE_EVENING,See the evening
+GATE_CLOSED,Help everyone at {place} to open the gate!
+GATE_CLOSED_BUILD,Build the garden and the play area to open the gate!
