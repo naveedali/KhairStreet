@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/street/house_d.svg" id="6"]
 [ext_resource type="Texture2D" path="res://assets/art/street/house_e.svg" id="7"]
 [ext_resource type="Script" path="res://scripts/ground.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/road.gd" id="30"]
 [ext_resource type="Texture2D" path="res://assets/art/people/boy_b.svg" id="9"]
 [ext_resource type="Texture2D" path="res://assets/art/people/bags_b.svg" id="10"]
 [ext_resource type="PackedScene" path="res://scenes/hero.tscn" id="11"]
@@ -84,6 +85,10 @@ texture = ExtResource("4")
 [node name="Ground" type="Node2D" parent="Scene/World"]
 position = Vector2(-400, 0)
 script = ExtResource("8")
+
+[node name="Road" type="Node2D" parent="Scene/World"]
+position = Vector2(-400, 0)
+script = ExtResource("30")
 
 [node name="Boy" type="Sprite2D" parent="Scene/World"]
 position = Vector2(560, 354.0)

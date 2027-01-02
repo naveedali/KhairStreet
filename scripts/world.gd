@@ -34,6 +34,7 @@ func _ready() -> void:
 		places.append(place)
 		stops.merge(place.stops)
 		width += place.width
+	$Road.width = width
 	hero.min_x = 50.0
 	hero.max_x = width - 60.0
 	hero.position = Vector2(_remembered_x(), HERO_Y)

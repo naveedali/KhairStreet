@@ -23,6 +23,14 @@ func wait_until(condition: Callable, seconds := 12.0) -> bool:
 	return condition.call()
 
 
+## Everyone and everything that can be helped, in every place.
+func all_spots() -> Array[Dictionary]:
+	var spots: Array[Dictionary] = []
+	for id: String in Game.read_data("world").places:
+		spots.append_array(Game.read_data(id).get("spots", []))
+	return spots
+
+
 ## Adds a scene to the tree and removes it after the test.
 func open(scene: String) -> Node:
 	var node: Node = load("res://scenes/%s.tscn" % scene).instantiate()

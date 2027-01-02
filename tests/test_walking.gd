@@ -2,14 +2,27 @@ extends TestCase
 ## Walking, the camera and the place file.
 
 
-func test_place_file_matches_art() -> void:
-	var place := Game.read_data("khair_street")
-	check_equal(place.spots.size(), 6, "spots on Khair Street")
-	for house: Array in place.houses:
-		check(ResourceLoader.exists("res://assets/art/street/%s.svg" % house[0]), "missing art for %s" % house[0])
-	for spot: Dictionary in place.spots:
-		check(ResourceLoader.exists("res://assets/art/people/%s_b.svg" % spot.id), "missing art for %s" % spot.id)
-		check(spot.x > 0 and spot.x < place.width, "%s is outside the street" % spot.id)
+func test_place_files_match_the_art() -> void:
+	var seen := []
+	for id: String in Game.read_data("world").places:
+		var place := Game.read_data(id)
+		for house: Array in place.get("houses", []) + place.get("backdrop", []):
+			check(ResourceLoader.exists("res://assets/art/street/%s.svg" % house[0]), "missing art for %s" % house[0])
+		for thing: Array in place.get("scenery", []):
+			check(ResourceLoader.exists("res://assets/art/%s.svg" % thing[0]), "missing art for %s" % thing[0])
+		for spot: Dictionary in place.get("spots", []):
+			check(ResourceLoader.exists("res://assets/art/people/%s_b.svg" % spot.id), "missing art for %s" % spot.id)
+			check(spot.x > 0 and spot.x < place.width, "%s is outside %s" % [spot.id, id])
+			check(not spot.id in seen, "%s appears twice" % spot.id)
+			seen.append(spot.id)
+
+
+func test_saved_spot_in_a_place_survives_new_places_before_it() -> void:
+	Game.hero_place = "our_ground"
+	Game.hero_x = 300.0
+	var world := open("world")
+	check_equal(world.place_at(world.hero.position.x).id, "our_ground", "place")
+	check_equal(world.hero.position.x - world.places[-1].position.x, 300.0, "distance into it")
 
 
 func test_holding_an_arrow_walks_and_releasing_stops() -> void:

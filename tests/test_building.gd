@@ -81,10 +81,10 @@ func test_a_child_who_spends_everything_on_building_can_still_help_everyone() ->
 	for spot in 4:
 		Game.build("play", spot, "tent")
 	var mornings := 0
-	for spot: Dictionary in Game.read_data("khair_street").spots:
+	for spot in all_spots():
 		while not Game.give(spot.id, spot.answer) and mornings < 5:
 			mornings += 1
 			Game.start_next_morning()
 			Game.finish_street_cleaning()
-	check_equal(Game.helped_ids.size(), 6, "people helped")
-	check(mornings <= 1, "it took %d extra mornings" % mornings)
+	check_equal(Game.helped_ids.size(), all_spots().size(), "people helped")
+	check(mornings <= 2, "it took %d extra mornings" % mornings)
