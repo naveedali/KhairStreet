@@ -178,3 +178,72 @@ size_flags_horizontal = 0
 text = "PLAY"
 theme_type_variation = &"MainButton"
 theme_override_font_sizes/font_size = 26
+
+[node name="Corner" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("12")
+
+[node name="StartOver" type="Button" parent="Corner"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 50)
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "START_OVER"
+
+[node name="Confirm" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.137, 0.22, 0.6)
+
+[node name="Middle" type="CenterContainer" parent="Confirm"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Confirm/Middle"]
+custom_minimum_size = Vector2(600, 0)
+
+[node name="Lines" type="VBoxContainer" parent="Confirm/Middle/Card"]
+theme_override_constants/separation = 14
+
+[node name="Question" type="Label" parent="Confirm/Middle/Card/Lines"]
+text = "START_OVER_QUESTION"
+horizontal_alignment = 1
+theme_type_variation = &"HeadLabel"
+theme_override_font_sizes/font_size = 32
+
+[node name="Warning" type="Label" parent="Confirm/Middle/Card/Lines"]
+custom_minimum_size = Vector2(520, 0)
+text = "START_OVER_WARNING"
+horizontal_alignment = 1
+autowrap_mode = 2
+theme_type_variation = &"BodyLabel"
+
+[node name="Buttons" type="HBoxContainer" parent="Confirm/Middle/Card/Lines"]
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Yes" type="Button" parent="Confirm/Middle/Card/Lines/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 62)
+text = "START_OVER_YES"
+theme_type_variation = &"ChoiceButton"
+
+[node name="Keep" type="Button" parent="Confirm/Middle/Card/Lines/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 62)
+text = "START_OVER_KEEP"
+theme_type_variation = &"MainButton"

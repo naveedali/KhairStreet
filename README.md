@@ -42,7 +42,8 @@ spot's lantern and brightens the street. At least half of the street can always 
 The game never awards points for reward from Allah, and has no leaderboard. The hadith lines are paraphrased and
 **must be checked by a scholar before release**.
 
-Progress is saved on the device only, in `user://progress.json`.
+Progress is saved on the device only, in `user://progress.json`. **Start over** on the title screen clears it, after asking
+first. The button only shows when there is something to clear.
 
 ## Jobs
 
