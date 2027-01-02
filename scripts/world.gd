@@ -1,12 +1,14 @@
 extends Node2D
-## Lays the places side by side as one long walk, moves the hero and camera,
-## and opens helping and building moments.
+## Lays the open stages side by side as one long walk, moves the hero and camera,
+## and opens helping and building moments. A gate closes the way to the next stage.
 
 const FLOOR := 540.0
 const HERO_Y := 522.0
 const CAT_Y := 512.0
 const START_X := 150.0
 const CLOSE_UP := 1.5
+const CHEER_TIME := 1.5  ## Jumping and confetti before the stage card appears.
+const GATE_ROOM := 170.0  ## How far from the end a closed gate stops the hero.
 
 var places: Array[Place] = []
 ## Every stop in every place, by id.
@@ -27,20 +29,12 @@ var _camera_tween: Tween
 @onready var help_panel: CanvasLayer = $HelpPanel
 @onready var build_panel: CanvasLayer = $BuildPanel
 @onready var party: CanvasLayer = $Party
+@onready var stage_card: CanvasLayer = $StageCard
 
 
 func _ready() -> void:
-	for id: String in Game.read_data("world").places:
-		var place := Place.new()
-		place.position.x = width
-		$Places.add_child(place)
-		place.setup(id)
-		places.append(place)
-		stops.merge(place.stops)
-		width += place.width
-	$Road.width = width
+	_open_stages()
 	hero.min_x = 50.0
-	hero.max_x = width - 60.0
 	hero.position = Vector2(_remembered_x(), HERO_Y)
 	hero.moved.connect(_on_hero_moved)
 	hud.walk_held.connect(hero.hold)
@@ -56,6 +50,8 @@ func _ready() -> void:
 	Game.litter_returned.connect(_on_litter_returned)
 	help_panel.earn_pressed.connect(Game.go_to.bind("street_cleaning"))
 	build_panel.earn_pressed.connect(Game.go_to.bind("street_cleaning"))
+	stage_card.next_pressed.connect(_go_to_next_stage)
+	stage_card.stay_pressed.connect(_stay)
 	get_viewport().size_changed.connect(_aim_camera)
 	cat.leader = hero
 	cat.position = Vector2(hero.position.x - CatFriend.GAP, CAT_Y)
@@ -66,6 +62,34 @@ func _ready() -> void:
 	_aim_camera()
 	hud.show_note(_greeting())
 	_notice()
+	if Game.hero_x < 0.0:
+		_announce_stage(places[0])
+
+
+## Builds any stage that is open but not there yet, and moves the gate to the new end.
+func _open_stages() -> void:
+	for id: String in Game.open_places().slice(places.size()):
+		var place := Place.new()
+		place.position.x = width
+		$Places.add_child(place)
+		place.setup(id)
+		places.append(place)
+		stops.merge(place.stops)
+		width += place.width
+	$Road.width = width
+	$Gate.visible = is_gated()
+	$Gate.position.x = width - 85.0
+	$Gate/Name.text = tr("STAGE_NUMBER").format({"n": places.size() + 1})
+	hero.max_x = width - (GATE_ROOM if is_gated() else 60.0)
+
+
+## Whether there is a stage that is still closed.
+func is_gated() -> bool:
+	return places.size() < Game.stages.size()
+
+
+func _announce_stage(place: Place) -> void:
+	party.announce(tr("STAGE_START").format({"n": places.find(place) + 1, "place": place.title()}))
 
 
 ## Walks up to someone or something, then opens its moment.
@@ -123,7 +147,7 @@ func _leave_close_up() -> void:
 		_let_cat_follow()
 	_move_camera(_walking_view(), 1.0)
 	if _just_finished:
-		_celebrate(_just_finished)
+		_finish_stage(_just_finished)
 		_just_finished = null
 	elif _all_done():
 		hud.show_note("NOTE_ALL_HELPED")
@@ -168,14 +192,46 @@ func _on_litter_returned() -> void:
 
 
 func _remember_if_finished(place: Place) -> void:
-	if place.done() == place.stops.size():
+	if place.is_finished():
 		_just_finished = place
 
 
-## The whole place is bright: a banner, confetti everywhere, and jumping.
+## The whole stage is bright: confetti and jumping first, then the card that leads to the next stage.
+func _finish_stage(place: Place) -> void:
+	hud.hide()
+	hero.can_walk = false
+	_celebrate(place)
+	await get_tree().create_timer(CHEER_TIME).timeout
+	stage_card.open(places.find(place) + 1, place)
+
+
+func _stay() -> void:
+	_open_stages()
+	hud.show()
+	hero.can_walk = true
+	_notice()
+
+
+func _go_to_next_stage(finished: Place) -> void:
+	_open_stages()
+	var number := places.find(finished) + 1
+	if number >= places.size():
+		Game.go_to("evening")
+		return
+	await party.cover()
+	var place := places[number]
+	hero.position.x = place.position.x + START_X
+	hero.face(1.0)
+	cat.position.x = hero.position.x - CatFriend.GAP
+	_stay()
+	_on_hero_moved()
+	Game.save_progress()
+	await party.uncover()
+	_announce_stage(place)
+
+
 func _celebrate(place: Place) -> void:
-	hud.hide_note()
-	party.celebrate(tr("WORLD_FINISHED") if _all_done() else tr("PLACE_FINISHED").format({"place": place.title()}))
+	party.celebrate()
 	hero.cheer(4)
 	if cat.visible:
 		cat.cheer()
@@ -229,7 +285,7 @@ func _notice() -> void:
 	nearby = closest if closest and _distance(closest) < closest.reach() else null
 	hud.offer_look(nearby.invitation if nearby else "")
 	var here := place_at(hero.position.x)
-	hud.show_progress(here.title(), here.done(), here.stops.size())
+	hud.show_progress(places.find(here) + 1, here)
 	hud.offer_evening(not Game.helped_ids.is_empty())
 	hud.offer_cleaning(not Game.street_is_clean)
 
@@ -281,6 +337,10 @@ func _on_hero_moved() -> void:
 	hud.hide_note()
 	_aim_camera()
 	_notice()
+	if is_gated() and hero.position.x >= hero.max_x - 1.0:
+		var last: Place = places.back()
+		var to_build := last.stops.values().any(func(stop: Stop) -> bool: return stop is Plot)
+		hud.show_note(tr("GATE_CLOSED_BUILD" if to_build else "GATE_CLOSED").format({"place": last.title()}))
 
 
 ## Places can be added or moved between versions, so the hero's spot is remembered within a place.

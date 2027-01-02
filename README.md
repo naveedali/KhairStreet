@@ -51,10 +51,17 @@ Cleaning the street pays 8 coins plus a community bonus of 5 (`data/street_clean
 coins are gone, or too few for something that is left, so there is always a way to earn more. One clean-up is always
 enough to pay for every help on the street; a test fails if a price change ever breaks this.
 
+## Stages
+
+Each place in `data/world.json` is a stage, in order. A gate closes the way to the next one until everyone (or every plot)
+in the last open stage is done. Finishing a stage shows a card that leads on to the next. Open stages stay open, so a child
+can always walk back. To add a stage, add a place file and list it in `world.json`.
+
 ## Celebrations
 
 Every kind act makes the hero jump with arms up, with a small pop of confetti. Finishing a place, a job, a garden or a
-play area showers the screen, and a finished place gets a banner. They never block a tap, and walking ends them.
+play area showers the screen, and a finished stage gets its own card, with its
+lanterns lighting up one by one. They never block a tap, and walking ends them.
 
 ## Building on Our Ground
 
