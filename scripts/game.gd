@@ -3,10 +3,12 @@ extends Node
 
 signal coins_changed(coins: int)
 signal helped(id: String)
+## A piece was placed or swapped on a plot.
+signal built(plot: String, spot: int)
 
 const HEROES: Array[String] = ["maryam", "abdullah"]
 const ART_SCALE := Vector2.ONE / 3.0  ## SVGs are imported at 3x so they stay sharp.
-const SAVE_VERSION := 1
+const SAVE_VERSION := 2
 
 var save_path := "user://progress.json"
 
@@ -17,14 +19,22 @@ var coins := 0:
 		coins_changed.emit(coins)
 ## Ids of everyone and everything helped today, in order.
 var helped_ids: Array[String] = []
+## Pieces on each plot, by plot id. "" is an empty spot. These stay when a new day starts.
+var plots: Dictionary = {}
+## Gifts from friends already used for building today.
+var gifts_used := 0
 ## Whether the litter on Khair Street has been picked up today.
 var street_is_clean := false
 ## The real-life kind act chosen in the evening.
 var mission := ""
-## Where the hero was last standing. Negative means "at the start of the street".
+## Where the hero was last standing: a place, and how far into it. Negative means the very start.
+var hero_place := "khair_street"
 var hero_x := -1.0
+## True until the hero first walks after an evening.
+var is_new_morning := false
 
 var helps: Dictionary = _read_json("res://data/helps.json")
+var building: Dictionary = _read_json("res://data/building.json")
 
 
 func _ready() -> void:
@@ -56,6 +66,45 @@ func give(id: String, help: String) -> bool:
 	return true
 
 
+func pieces_in(plot: String) -> Array:
+	if not plots.has(plot):
+		var empty := []
+		empty.resize(int(building.spots))
+		empty.fill("")
+		plots[plot] = empty
+	return plots[plot]
+
+
+func is_built(plot: String) -> bool:
+	return not "" in pieces_in(plot)
+
+
+## Free pieces waiting to be used: one from each friend helped.
+func gifts() -> int:
+	return maxi(0, helped_ids.size() - gifts_used)
+
+
+## Puts a piece on a plot. Swapping is free, then gifts are used, then coins.
+## Filling the last spot earns the community bonus. Returns false, changing nothing, if coins are short.
+func build(plot: String, spot: int, piece: String) -> bool:
+	var pieces := pieces_in(plot)
+	if pieces[spot] == "":
+		if gifts() > 0:
+			gifts_used += 1
+		elif coins >= int(building.cost):
+			coins -= int(building.cost)
+		else:
+			return false
+		pieces[spot] = piece
+		if is_built(plot):
+			coins += int(building.bonus)
+	else:
+		pieces[spot] = piece
+	save_progress()
+	built.emit(plot, spot)
+	return true
+
+
 ## Pays once a day for cleaning the street. Community work earns a bonus on top.
 func finish_street_cleaning() -> void:
 	if street_is_clean:
@@ -66,12 +115,31 @@ func finish_street_cleaning() -> void:
 	save_progress()
 
 
+## After an evening, everyone helped stays helped, but there is new litter to clear.
+## This also means a child who has spent every coin can always earn more.
+func start_next_morning() -> void:
+	street_is_clean = false
+	mission = ""
+	is_new_morning = true
+	save_progress()
+
+
+## Everyone needs help again. What the child has built stays.
 func start_new_day() -> void:
 	coins = 0
 	helped_ids.clear()
-	street_is_clean = false
-	mission = ""
+	gifts_used = 0
+	hero_place = "khair_street"
 	hero_x = -1.0
+	start_next_morning()
+
+
+## Forgets everything, as if the game had just been installed.
+func start_over() -> void:
+	plots.clear()
+	hero = HEROES[0]
+	start_new_day()
+	is_new_morning = false
 	save_progress()
 
 
@@ -85,8 +153,11 @@ func save_progress() -> void:
 		"hero": hero,
 		"coins": coins,
 		"helped": helped_ids,
+		"plots": plots,
+		"gifts_used": gifts_used,
 		"street_is_clean": street_is_clean,
 		"mission": mission,
+		"hero_place": hero_place,
 		"hero_x": hero_x,
 	}, "\t"))
 
@@ -103,8 +174,15 @@ func load_progress() -> void:
 	hero = saved.get("hero") if saved.get("hero") in HEROES else HEROES[0]
 	coins = int(saved.get("coins", 0))
 	helped_ids.assign(saved.get("helped", []))
+	plots.clear()
+	var saved_plots: Dictionary = saved.get("plots", {})
+	for plot: String in saved_plots:
+		if saved_plots[plot].size() == int(building.spots):
+			plots[plot] = saved_plots[plot]
+	gifts_used = int(saved.get("gifts_used", 0))
 	street_is_clean = bool(saved.get("street_is_clean", false))
 	mission = str(saved.get("mission", ""))
+	hero_place = str(saved.get("hero_place", "khair_street"))
 	hero_x = float(saved.get("hero_x", -1.0))
 
 

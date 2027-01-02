@@ -22,7 +22,9 @@ godot --headless res://tests/test_runner.tscn  # exits with 1 if anything fails
 
 | Path | What it holds |
 |---|---|
-| `data/khair_street.json` | The place: its width, houses, and who stands where |
+| `data/world.json` | The places, in walking order |
+| `data/khair_street.json`, `data/our_ground.json` | One place each: its width, buildings, and who or what stands where |
+| `data/building.json` | Pieces for the garden and play area, their price and the bonus |
 | `data/strings.csv` | Every word on screen. Add a column to add a language |
 | `assets/art/` | SVG art, imported at 3x so it stays sharp |
 | `scenes/`, `scripts/` | Screens and their behaviour |
@@ -46,6 +48,14 @@ Progress is saved on the device only, in `user://progress.json`.
 
 Cleaning the street pays 8 coins plus a community bonus of 5, once a day (`data/street_cleaning.json`). That is always
 enough to pay for every help on the street; a test fails if a price change ever breaks this.
+
+## Building on Our Ground
+
+The garden and the play area have four spots each. A piece costs 2 coins, but every friend helped brings one for free.
+Swapping a piece is always free, and filling the last spot pays a community bonus of 5. What a child builds stays, even
+when a new day starts. New litter appears after each evening, so coins can always be earned.
+
+To add a place, write its file in `data/`, list it in `data/world.json`, and add `PLACE_<ID>` to `strings.csv`.
 
 ## Test on an Android phone
 

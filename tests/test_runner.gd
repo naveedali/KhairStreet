@@ -36,7 +36,7 @@ func _ready() -> void:
 				continue
 			suite.failures.clear()
 			_catcher.errors.clear()
-			Game.start_new_day()
+			Game.start_over()
 			await suite.call(method.name)
 			suite.reset()
 			suite.failures.append_array(_catcher.errors)

@@ -62,12 +62,12 @@ NOT_ENOUGH_COINS,That needs {cost} coins and you have {have}. Cleaning the stree
 WHATS_WRONG,What’s wrong?
 KEEP_GOING,Keep going
 BACK_TO_STREET,Back to the street
-LANTERNS,{lit} of {all} lanterns lit
+PLACE_PROGRESS,{place}: {done} of {all}
 HINT,Hint
 EVENING,Evening
-NOTE_ALL_HELPED,Every lantern is lit. Look what you did!
-HINT_LEFT,Walk left. Someone there needs you.
-HINT_RIGHT,Walk right. Someone there needs you.
+NOTE_ALL_HELPED,You helped everyone. Look what you did!
+HINT_LEFT,Walk left. Someone needs you near {place}.
+HINT_RIGHT,Walk right. Someone needs you near {place}.
 HINT_CLOSE,Very close! Look right beside you.
 EVENING_TITLE,You did {n} kind things today
 EVENING_ASK,Now choose one kind thing to do in your real street or home tomorrow.
@@ -86,3 +86,31 @@ CLEANING_SOURCE,From a hadith in Bukhari and Muslim
 PAY_FOR_JOB,coins for the job
 PAY_BONUS,community bonus
 LEAVE,Leave
+PLACE_KHAIR_STREET,Khair Street
+PLACE_OUR_GROUND,Our Ground
+SIGN_OUR_GROUND,Our Ground
+HINT_BUILD_LEFT,Walk left. There is something to build at {place}.
+HINT_BUILD_RIGHT,Walk right. There is something to build at {place}.
+NOTE_NEW_MORNING,A new morning! Who else needs you?
+KEEP_WALKING,Keep walking
+BUILD_GARDEN,Build a garden
+BUILD_GARDEN_OPEN,The garden is open! Bees and neighbours are moving in.
+BUILD_PLAY,Build a play area
+BUILD_PLAY_OPEN,The play area is open! Everyone gets a turn.
+BUILD_HOW,"Tap a spot, then a piece."
+BUILD_GIFTS,Your friends brought {n} free. Tap a spot and choose a piece.
+BUILD_NO_COINS,You need {cost} coins. Help someone and they will bring you a piece!
+BUILD_GIFT_USED,A friend brought that one for you!
+BUILD_BONUS,"When many hands help, a whole street can bloom. Community bonus: {n} coins!"
+PRICE_GIFT,Gift
+PRICE_SWAP,Free swap
+PIECE_FLOWERS,Flower bed
+PIECE_FRUIT,Fruit tree
+PIECE_BENCH,Bench
+PIECE_BATH,Bird bath
+PIECE_VEG,Vegetables
+PIECE_SLIDE,Slide
+PIECE_SEESAW,Seesaw
+PIECE_SAND,Sandpit
+PIECE_DOME,Climbing dome
+PIECE_TENT,Shady tent

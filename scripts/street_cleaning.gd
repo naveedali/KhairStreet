@@ -12,8 +12,8 @@ func _ready() -> void:
 	for piece: Dictionary in _job.litter:
 		%Litter.add_child(_litter(piece))
 	%Litter.resized.connect(_spread)
-	%Leave.pressed.connect(Game.go_to.bind("street"))
-	%Collect.pressed.connect(Game.go_to.bind("street"))
+	%Leave.pressed.connect(Game.go_to.bind("world"))
+	%Collect.pressed.connect(Game.go_to.bind("world"))
 	%Pay.text = "+%d" % _job.pay
 	%Bonus.text = "+%d" % _job.bonus
 	_spread()

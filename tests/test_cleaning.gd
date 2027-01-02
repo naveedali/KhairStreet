@@ -49,12 +49,12 @@ func test_one_clean_up_pays_for_all_the_help_on_the_street() -> void:
 
 
 func test_litter_and_button_go_once_the_street_is_clean() -> void:
-	var before := open("street")
-	check(before.get_node("Litter").visible, "litter should be on the street")
+	var before := open("world")
+	check(before.places[0].has_litter(), "litter should be on the street")
 	check(before.hud.get_node("%Clean").visible, "cleaning should be offered")
 	Game.finish_street_cleaning()
-	var after := open("street")
-	check(not after.get_node("Litter").visible, "litter is still there")
+	var after := open("world")
+	check(not after.places[0].has_litter(), "litter is still there")
 	check(not after.hud.get_node("%Clean").visible, "cleaning is still offered")
 
 

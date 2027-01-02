@@ -1,6 +1,6 @@
 {
 	"id": "khair_street",
-	"width": 2560,
+	"width": 2652,
 	"start_x": 150,
 	"houses": [
 		["house_a", 0], ["house_b", 190], ["house_c", 390], ["house_d", 560],
