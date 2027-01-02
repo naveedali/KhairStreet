@@ -37,6 +37,8 @@ script = ExtResource("4")
 
 [node name="Spots" type="Node2D" parent="."]
 
+[node name="Litter" type="Node2D" parent="."]
+
 [node name="Mood" type="CanvasModulate" parent="."]
 
 [node name="Hero" parent="." instance=ExtResource("5")]

@@ -8,6 +8,10 @@
 		["house_a", 1500], ["house_e", 1690], ["house_c", 1900], ["house_b", 2070],
 		["house_d", 2270], ["house_a", 2460]
 	],
+	"litter": [
+		["bottle", 450, 476], ["paper", 860, 498], ["can", 1240, 470],
+		["peel", 1600, 500], ["paper", 1960, 474], ["bottle", 2360, 496]
+	],
 	"spots": [
 		{"id": "plant", "x": 330, "choices": ["water", "food", "toy"], "answer": "water"},
 		{"id": "cat", "x": 690, "choices": ["toy", "food", "carry"], "answer": "food"},

@@ -3,7 +3,7 @@ extends TestCase
 
 
 func test_every_spot_has_words_and_a_right_answer() -> void:
-	for spot: Dictionary in Game.load_place("khair_street").spots:
+	for spot: Dictionary in Game.read_data("khair_street").spots:
 		var key := "NEED_%s_" % spot.id.to_upper()
 		check(spot.answer in spot.choices, "%s: the answer is not one of the choices" % spot.id)
 		for part: String in ["NAME", "SEE", "OK", "LEARN", "SOURCE"]:
@@ -17,7 +17,7 @@ func test_every_spot_has_words_and_a_right_answer() -> void:
 
 
 func test_half_the_street_can_be_helped_with_no_coins() -> void:
-	var free: Array = Game.load_place("khair_street").spots.filter(func(spot: Dictionary) -> bool: return Game.cost_of(spot.answer) == 0)
+	var free: Array = Game.read_data("khair_street").spots.filter(func(spot: Dictionary) -> bool: return Game.cost_of(spot.answer) == 0)
 	check(free.size() >= 3, "a child with no coins should still be able to give")
 
 

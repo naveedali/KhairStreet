@@ -6,6 +6,7 @@ signal home_pressed
 signal hint_pressed
 signal evening_pressed
 signal look_pressed
+signal clean_pressed
 
 @onready var _note: Control = %Note
 @onready var _note_label: Label = %NoteLabel
@@ -20,6 +21,7 @@ func _ready() -> void:
 	%Home.pressed.connect(home_pressed.emit)
 	%Hint.pressed.connect(hint_pressed.emit)
 	%Evening.pressed.connect(evening_pressed.emit)
+	%Clean.pressed.connect(clean_pressed.emit)
 	_look.pressed.connect(look_pressed.emit)
 
 
@@ -35,6 +37,10 @@ func hide_note() -> void:
 func show_progress(lit: int, all: int) -> void:
 	%Progress.text = tr("LANTERNS").format({"lit": lit, "all": all})
 	%Evening.visible = lit > 0
+
+
+func offer_cleaning(offered: bool) -> void:
+	%Clean.visible = offered
 
 
 func offer_look(offered: bool) -> void:

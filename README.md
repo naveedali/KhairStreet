@@ -28,7 +28,8 @@ godot --headless res://tests/test_runner.tscn  # exits with 1 if anything fails
 | `scenes/`, `scripts/` | Screens and their behaviour |
 | `scripts/game.gd` | What the game remembers (autoloaded as `Game`) |
 
-Fonts: Baloo Bhaijaan 2, under the SIL Open Font License (`assets/fonts/OFL.txt`).
+Fonts: Baloo Bhaijaan 2, plus Noto Naskh Arabic cut down to honorifics such as ﷺ. Both use the SIL Open Font License
+(see `assets/fonts/`).
 
 ## How a helping moment works
 
@@ -40,3 +41,23 @@ The game never awards points for reward from Allah, and has no leaderboard. The 
 **must be checked by a scholar before release**.
 
 Progress is saved on the device only, in `user://progress.json`.
+
+## Jobs
+
+Cleaning the street pays 8 coins plus a community bonus of 5, once a day (`data/street_cleaning.json`). That is always
+enough to pay for every help on the street; a test fails if a price change ever breaks this.
+
+## Test on an Android phone
+
+1. In Godot, open **Editor > Manage Export Templates** and choose **Download and Install**.
+2. Install Android Studio (it brings the Android SDK), then set the paths to **Java SDK** and **Android SDK** under
+   **Editor Settings > Export > Android**. Godot creates its own debug key.
+3. Turn on USB debugging on the phone, plug it in, and press the Android icon at the top right of the editor.
+
+Or build a file to share: `godot --headless --export-debug Android build/khair-street.apk`
+
+The app asks for no permissions, not even internet. Release signing keys must never be committed.
+
+## Web build
+
+`godot --headless --export-release Web build/web/index.html`, then serve `build/web` from any web server.

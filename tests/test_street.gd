@@ -3,7 +3,7 @@ extends TestCase
 
 
 func test_place_file_matches_art() -> void:
-	var place := Game.load_place("khair_street")
+	var place := Game.read_data("khair_street")
 	check_equal(place.spots.size(), 6, "spots on Khair Street")
 	for house: Array in place.houses:
 		check(ResourceLoader.exists("res://assets/art/street/%s.svg" % house[0]), "missing art for %s" % house[0])

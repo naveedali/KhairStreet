@@ -8,7 +8,7 @@ const COLOURS: Array[Color] = [Color("#d3ecf3"), Color("#ffe9b0"), Color("#fbd5d
 func _ready() -> void:
 	for i in MISSIONS.size():
 		%Missions.add_child(_card(MISSIONS[i], COLOURS[i]))
-	var all_done: bool = Game.helped_ids.size() >= Game.load_place("khair_street").spots.size()
+	var all_done: bool = Game.helped_ids.size() >= Game.read_data("khair_street").spots.size()
 	%Next.text = "NEW_DAY" if all_done else "KEEP_EXPLORING"
 	%Next.pressed.connect(func() -> void:
 		if all_done:

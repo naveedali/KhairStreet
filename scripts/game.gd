@@ -17,6 +17,8 @@ var coins := 0:
 		coins_changed.emit(coins)
 ## Ids of everyone and everything helped today, in order.
 var helped_ids: Array[String] = []
+## Whether the litter on Khair Street has been picked up today.
+var street_is_clean := false
 ## The real-life kind act chosen in the evening.
 var mission := ""
 ## Where the hero was last standing. Negative means "at the start of the street".
@@ -54,9 +56,20 @@ func give(id: String, help: String) -> bool:
 	return true
 
 
+## Pays once a day for cleaning the street. Community work earns a bonus on top.
+func finish_street_cleaning() -> void:
+	if street_is_clean:
+		return
+	var job := read_data("street_cleaning")
+	street_is_clean = true
+	coins += int(job.pay) + int(job.bonus)
+	save_progress()
+
+
 func start_new_day() -> void:
 	coins = 0
 	helped_ids.clear()
+	street_is_clean = false
 	mission = ""
 	hero_x = -1.0
 	save_progress()
@@ -72,6 +85,7 @@ func save_progress() -> void:
 		"hero": hero,
 		"coins": coins,
 		"helped": helped_ids,
+		"street_is_clean": street_is_clean,
 		"mission": mission,
 		"hero_x": hero_x,
 	}, "\t"))
@@ -89,12 +103,13 @@ func load_progress() -> void:
 	hero = saved.get("hero") if saved.get("hero") in HEROES else HEROES[0]
 	coins = int(saved.get("coins", 0))
 	helped_ids.assign(saved.get("helped", []))
+	street_is_clean = bool(saved.get("street_is_clean", false))
 	mission = str(saved.get("mission", ""))
 	hero_x = float(saved.get("hero_x", -1.0))
 
 
-## Reads one of the place files in res://data.
-func load_place(id: String) -> Dictionary:
+## Reads one of the files in res://data.
+func read_data(id: String) -> Dictionary:
 	return _read_json("res://data/%s.json" % id)
 
 
