@@ -5,7 +5,76 @@ TITLE_WHO,Who are you today?
 HERO_MARYAM,Maryam
 HERO_ABDULLAH,Abdullah
 PLAY,Play
-WALK_LEFT,Walk left
-WALK_RIGHT,Walk right
 HOME,Home
 NOTE_START,Walk along and look closely. Who needs a hand?
+NEED_PLANT_NAME,The marigold
+NEED_PLANT_SEE,Its leaves are drooping and the soil is dry.
+NEED_PLANT_OK,"It drinks, stands up and blooms."
+NEED_PLANT_LEARN,Caring for Allah’s creation is a kindness too.
+NEED_PLANT_SOURCE,Watering cost you nothing.
+NEED_PLANT_NOT_FOOD,Plants can’t eat a meal. Feel the soil: what is missing?
+NEED_PLANT_NOT_TOY,The marigold doesn’t play. Feel the soil: what is missing?
+NEED_CAT_NAME,The street cat
+NEED_CAT_SEE,Her bowl is empty. She looks up at you.
+NEED_CAT_OK,"She eats, then purrs beside you."
+NEED_CAT_LEARN,There is reward for kindness to every living creature.
+NEED_CAT_SOURCE,From a hadith in Bukhari and Muslim
+NEED_CAT_NOT_TOY,She sniffs it and goes back to her bowl.
+NEED_CAT_NOT_CARRY,She wriggles down and goes back to her bowl.
+NEED_BOY_NAME,Bilal
+NEED_BOY_SEE,"He has a ball, but nobody to play with."
+NEED_BOY_OK,You play until you are both out of breath!
+NEED_BOY_LEARN,Your smile for your brother is sadaqah.
+NEED_BOY_SOURCE,From a hadith in Tirmidhi. No coins needed.
+NEED_BOY_NOT_FOOD,"“Thank you, I just had lunch.” He rolls the ball a little."
+NEED_BOY_NOT_WATER,“I’m not thirsty.” He rolls the ball a little.
+NEED_BAGS_NAME,Khala Amina
+NEED_BAGS_SEE,"Two heavy bags, and a long walk home."
+NEED_BAGS_OK,“May Allah bless you!” She waves from her door.
+NEED_BAGS_LEARN,Helping someone with their load is sadaqah.
+NEED_BAGS_SOURCE,From a hadith in Bukhari and Muslim
+NEED_BAGS_NOT_WATER,“How kind! But my hands are full.”
+NEED_BAGS_NOT_TOY,“How sweet! But my hands are full.”
+NEED_DOOR_NAME,The red door
+NEED_DOOR_SEE,"A new baby lives here, and the family is tired. A food basket would help."
+NEED_DOOR_OK,You leave it and tiptoe away. Nobody saw you.
+NEED_DOOR_LEARN,The best secret gift is one only Allah knows about.
+NEED_DOOR_SOURCE,Inspired by a hadith in Bukhari and Muslim
+NEED_DOOR_NOT_BELL,You could tell everyone. But how would it feel to keep it a secret?
+NEED_TREE_NAME,The empty patch
+NEED_TREE_SEE,In summer there is no shade on this street.
+NEED_TREE_OK,"Birds, bugs and people will all share this tree."
+NEED_TREE_LEARN,"If a person or animal eats from what you plant, it is sadaqah for you."
+NEED_TREE_SOURCE,From a hadith in Bukhari and Muslim
+NEED_TREE_NOT_TOY,A toy can’t make shade. What grows here for years?
+NEED_TREE_NOT_FOOD,Food is gone by tomorrow. What grows here for years?
+HELP_WATER,Give water
+HELP_FOOD,Give food
+HELP_TIME,Play together
+HELP_CARRY,Carry it
+HELP_TOY,Give a toy
+HELP_GIFT,Leave it quietly
+HELP_BELL,Ring and tell all
+HELP_TREE,Plant a tree
+COST_FREE,Free
+COST_COINS,{n} coins
+NOT_ENOUGH_COINS,That needs {cost} coins and you have {have}. Earn more first.
+WHATS_WRONG,What’s wrong?
+KEEP_GOING,Keep going
+BACK_TO_STREET,Back to the street
+LANTERNS,{lit} of {all} lanterns lit
+HINT,Hint
+EVENING,Evening
+NOTE_ALL_HELPED,Every lantern is lit. Look what you did!
+HINT_LEFT,Walk left. Someone there needs you.
+HINT_RIGHT,Walk right. Someone there needs you.
+HINT_CLOSE,Very close! Look right beside you.
+EVENING_TITLE,You did {n} kind things today
+EVENING_ASK,Now choose one kind thing to do in your real street or home tomorrow.
+EVENING_CHOSEN_TITLE,"InshaAllah, you can do it!"
+EVENING_CHOSEN,Tell a grown-up your plan. They can help you remember it.
+MISSION_WATER,Put out water for the birds
+MISSION_SMILE,Smile and say salam to three people
+MISSION_HOME,Tidy one room without being asked
+KEEP_EXPLORING,Keep exploring
+NEW_DAY,Start a new day

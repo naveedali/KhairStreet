@@ -9,11 +9,11 @@
 		["house_d", 2270], ["house_a", 2460]
 	],
 	"spots": [
-		{"id": "plant", "x": 330},
-		{"id": "cat", "x": 690},
-		{"id": "boy", "x": 1080, "stand_off": 124},
-		{"id": "bags", "x": 1470},
-		{"id": "door", "x": 1741},
-		{"id": "tree", "x": 2170}
+		{"id": "plant", "x": 330, "choices": ["water", "food", "toy"], "answer": "water"},
+		{"id": "cat", "x": 690, "choices": ["toy", "food", "carry"], "answer": "food"},
+		{"id": "boy", "x": 1080, "stand_off": 124, "choices": ["food", "water", "time"], "answer": "time"},
+		{"id": "bags", "x": 1470, "choices": ["water", "carry", "toy"], "answer": "carry"},
+		{"id": "door", "x": 1741, "choices": ["gift", "bell"], "answer": "gift"},
+		{"id": "tree", "x": 2170, "choices": ["toy", "tree", "food"], "answer": "tree"}
 	]
 }

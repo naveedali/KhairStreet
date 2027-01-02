@@ -13,7 +13,6 @@ func test_place_file_matches_art() -> void:
 
 
 func test_holding_an_arrow_walks_and_releasing_stops() -> void:
-	Game.hero_x = -1.0
 	var street := open("street")
 	var hero: Hero = street.hero
 	var start := hero.position.x
