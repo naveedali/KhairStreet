@@ -3,6 +3,8 @@ extends Node
 
 signal coins_changed(coins: int)
 signal helped(id: String)
+## Coins ran low, so there is new litter to clear for more.
+signal litter_returned
 ## A piece was placed or swapped on a plot.
 signal built(plot: String, spot: int)
 
@@ -61,6 +63,7 @@ func give(id: String, help: String) -> bool:
 		return false
 	coins -= cost_of(help)
 	helped_ids.append(id)
+	_offer_work_if_needed()
 	save_progress()
 	helped.emit(id)
 	return true
@@ -98,6 +101,7 @@ func build(plot: String, spot: int, piece: String) -> bool:
 		pieces[spot] = piece
 		if is_built(plot):
 			coins += int(building.bonus)
+		_offer_work_if_needed()
 	else:
 		pieces[spot] = piece
 	save_progress()
@@ -105,7 +109,29 @@ func build(plot: String, spot: int, piece: String) -> bool:
 	return true
 
 
-## Pays once a day for cleaning the street. Community work earns a bonus on top.
+## The most expensive thing the child could still want to pay for.
+func dearest_need() -> int:
+	var dearest := 0
+	for place: String in read_data("world").places:
+		var data := read_data(place)
+		for spot: Dictionary in data.get("spots", []):
+			if not has_helped(spot.id):
+				dearest = maxi(dearest, cost_of(spot.answer))
+		for plot: Dictionary in data.get("plots", []):
+			if not is_built(plot.id) and gifts() == 0:
+				dearest = maxi(dearest, int(building.cost))
+	return dearest
+
+
+## A child must never be stuck: once the coins are gone, or too few for something that is left,
+## the street needs cleaning again.
+func _offer_work_if_needed() -> void:
+	if street_is_clean and (coins == 0 or coins < dearest_need()):
+		street_is_clean = false
+		litter_returned.emit()
+
+
+## Pays for cleaning the street, once each time it gets dirty. Community work earns a bonus on top.
 func finish_street_cleaning() -> void:
 	if street_is_clean:
 		return
@@ -177,7 +203,8 @@ func load_progress() -> void:
 		push_warning("Progress file was unreadable. Starting a new day.")
 		return
 	var saved: Dictionary = json.data
-	hero = saved.get("hero") if saved.get("hero") in HEROES else HEROES[0]
+	var saved_hero := str(saved.get("hero", ""))
+	hero = saved_hero if saved_hero in HEROES else HEROES[0]
 	coins = int(saved.get("coins", 0))
 	helped_ids.assign(saved.get("helped", []))
 	plots.clear()
@@ -190,6 +217,7 @@ func load_progress() -> void:
 	mission = str(saved.get("mission", ""))
 	hero_place = str(saved.get("hero_place", "khair_street"))
 	hero_x = float(saved.get("hero_x", -1.0))
+	_offer_work_if_needed()
 
 
 ## Reads one of the files in res://data.

@@ -58,7 +58,7 @@ HELP_BELL,Ring and tell all
 HELP_TREE,Plant a tree
 COST_FREE,Free
 COST_COINS,{n} coins
-NOT_ENOUGH_COINS,That needs {cost} coins and you have {have}. Cleaning the street earns some.
+NOT_ENOUGH_COINS,That needs {cost} coins and you have {have}. Clean the street to earn more!
 WHATS_WRONG,What’s wrong?
 KEEP_GOING,Keep going
 BACK_TO_STREET,Back to the street
@@ -99,7 +99,7 @@ BUILD_PLAY,Build a play area
 BUILD_PLAY_OPEN,The play area is open! Everyone gets a turn.
 BUILD_HOW,"Tap a spot, then a piece."
 BUILD_GIFTS,Your friends brought {n} free. Tap a spot and choose a piece.
-BUILD_NO_COINS,You need {cost} coins. Help someone and they will bring you a piece!
+BUILD_NO_COINS,You need {cost} coins. Clean the street to earn more!
 BUILD_GIFT_USED,A friend brought that one for you!
 BUILD_BONUS,"When many hands help, a whole street can bloom. Community bonus: {n} coins!"
 PRICE_GIFT,Gift
@@ -198,3 +198,4 @@ NEED_BRIDGE_NOT_FOOD,That won’t fill the gap. What is a bridge made of?
 NEED_BRIDGE_NOT_WATER,There is plenty of water below! What is a bridge made of?
 PLACE_FINISHED,MashaAllah! {place} is shining!
 WORLD_FINISHED,MashaAllah! You helped everyone!
+NOTE_EARN_AGAIN,Your coins are running low. Clean the street to earn more!

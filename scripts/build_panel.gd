@@ -2,6 +2,8 @@ extends CanvasLayer
 ## Fills a plot piece by piece. Every friend helped brings one piece for free.
 
 signal closed
+## The child is short of coins and wants to go and earn some.
+signal earn_pressed
 
 var _plot: Plot
 
@@ -9,6 +11,7 @@ var _plot: Plot
 func _ready() -> void:
 	hide()
 	%Done.pressed.connect(close)
+	%Earn.pressed.connect(earn_pressed.emit)
 
 
 func open(plot: Plot) -> void:
@@ -40,6 +43,7 @@ func place(piece: String) -> void:
 	var had_gifts := Game.gifts()
 	if not Game.build(_plot.id, spot, piece):
 		_refresh(tr("BUILD_NO_COINS").format({"cost": int(Game.building.cost)}))
+		%Earn.show()
 		return
 	var next := Game.pieces_in(_plot.id).find("")
 	if next >= 0:
@@ -55,6 +59,7 @@ func _refresh(message: String) -> void:
 	if message == "":
 		message = tr("BUILD_GIFTS").format({"n": gifts}) if gifts else tr("BUILD_HOW")
 	%Message.text = message
+	%Earn.hide()
 	var swapping: bool = Game.pieces_in(_plot.id)[_plot.chosen] != ""
 	var price := tr("COST_COINS").format({"n": int(Game.building.cost)})
 	if swapping:

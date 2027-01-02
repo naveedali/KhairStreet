@@ -48,6 +48,15 @@ unique_name_in_owner = true
 theme_type_variation = &"BodyLabel"
 autowrap_mode = 2
 
+[node name="Earn" type="Button" parent="Panel/Row/Text"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 52)
+size_flags_horizontal = 0
+text = "CLEAN_STREET"
+theme_type_variation = &"MainButton"
+theme_override_font_sizes/font_size = 19
+
 [node name="Choices" type="HBoxContainer" parent="Panel/Row"]
 unique_name_in_owner = true
 size_flags_horizontal = 3

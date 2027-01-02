@@ -76,15 +76,13 @@ func test_walking_to_our_ground_and_building_the_garden() -> void:
 
 func test_a_child_who_spends_everything_on_building_can_still_help_everyone() -> void:
 	Game.finish_street_cleaning()
-	for spot in 4:
-		Game.build("garden", spot, "veg")
-	for spot in 4:
-		Game.build("play", spot, "tent")
-	var mornings := 0
+	for plot: String in ["garden", "play"]:
+		for spot in 4:
+			if not Game.build(plot, spot, Game.building.pieces[plot][0]):
+				Game.finish_street_cleaning()
+				check(Game.build(plot, spot, Game.building.pieces[plot][0]), "stuck while building the " + plot)
 	for spot in all_spots():
-		while not Game.give(spot.id, spot.answer) and mornings < 5:
-			mornings += 1
-			Game.start_next_morning()
+		if not Game.give(spot.id, spot.answer):
 			Game.finish_street_cleaning()
+			check(Game.give(spot.id, spot.answer), "stuck at " + spot.id)
 	check_equal(Game.helped_ids.size(), all_spots().size(), "people helped")
-	check(mornings <= 2, "it took %d extra mornings" % mornings)

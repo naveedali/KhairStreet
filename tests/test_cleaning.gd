@@ -31,7 +31,7 @@ func test_tapping_the_same_litter_twice_counts_once() -> void:
 	check_equal(job.get_node("%Count").text, "1/8", "count")
 
 
-func test_cleaning_pays_once_a_day() -> void:
+func test_cleaning_pays_once_each_time() -> void:
 	_clean_up()
 	Game.finish_street_cleaning()
 	check_equal(Game.coins, 13, "coins after a second time")
