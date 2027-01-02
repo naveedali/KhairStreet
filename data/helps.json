@@ -1,0 +1,15 @@
+{
+	"water": {"cost": 0},
+	"food": {"cost": 3},
+	"time": {"cost": 0},
+	"carry": {"cost": 0},
+	"toy": {"cost": 0},
+	"gift": {"cost": 5},
+	"bell": {"cost": 5},
+	"tree": {"cost": 5},
+	"rope": {"cost": 4},
+	"look": {"cost": 0},
+	"seeds": {"cost": 2},
+	"shade": {"cost": 0},
+	"herd": {"cost": 0}
+}

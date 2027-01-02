@@ -1,0 +1,14 @@
+{
+	"id": "our_ground",
+	"width": 1500,
+	"ground": "earth",
+	"hills": [["#b9d8a4", 192]],
+	"backdrop": [
+		["houses_far", 60], ["houses_far", 560], ["houses_far", 1060]
+	],
+	"signs": [["SIGN_OUR_GROUND", 748]],
+	"plots": [
+		{"id": "garden", "x": 400, "bed": "#83bf64"},
+		{"id": "play", "x": 1100, "bed": "#8fd0dc"}
+	]
+}

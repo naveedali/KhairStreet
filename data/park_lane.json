@@ -1,0 +1,26 @@
+{
+	"id": "park_lane",
+	"width": 1900,
+	"ground": "grass",
+	"hills": [["#b9d8a4", 192]],
+	"scenery": [
+		["park/cottages", 300, 318],
+		["park/cottages", 1290, 322],
+		["park/tree_far", 250, 372],
+		["park/tree_near", 760, 378],
+		["park/tree_far", 900, 370],
+		["park/tree_near", 1260, 380],
+		["park/tree_far", 1740, 374],
+		["park/flowers", 150, 424],
+		["park/flowers", 700, 424],
+		["park/flowers", 960, 424],
+		["park/flowers", 1380, 424],
+		["park/flowers", 1700, 424]
+	],
+	"signs": [["SIGN_PARK_LANE", 130]],
+	"spots": [
+		{"id": "swing", "x": 560, "stand_off": 150, "choices": ["water", "rope", "food"], "answer": "rope"},
+		{"id": "baba", "x": 1080, "stand_off": 124, "choices": ["toy", "look", "carry"], "answer": "look"},
+		{"id": "birds", "x": 1560, "stand_off": 124, "choices": ["seeds", "toy", "carry"], "answer": "seeds"}
+	]
+}

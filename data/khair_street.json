@@ -1,6 +1,6 @@
 {
 	"id": "khair_street",
-	"width": 2560,
+	"width": 2652,
 	"start_x": 150,
 	"houses": [
 		["house_a", 0], ["house_b", 190], ["house_c", 390], ["house_d", 560],
@@ -8,12 +8,16 @@
 		["house_a", 1500], ["house_e", 1690], ["house_c", 1900], ["house_b", 2070],
 		["house_d", 2270], ["house_a", 2460]
 	],
+	"litter": [
+		["bottle", 450, 476], ["paper", 860, 498], ["can", 1240, 470],
+		["peel", 1600, 500], ["paper", 1960, 474], ["bottle", 2360, 496]
+	],
 	"spots": [
-		{"id": "plant", "x": 330},
-		{"id": "cat", "x": 690},
-		{"id": "boy", "x": 1080, "stand_off": 124},
-		{"id": "bags", "x": 1470},
-		{"id": "door", "x": 1741},
-		{"id": "tree", "x": 2170}
+		{"id": "plant", "x": 330, "choices": ["water", "food", "toy"], "answer": "water"},
+		{"id": "cat", "x": 690, "choices": ["toy", "food", "carry"], "answer": "food"},
+		{"id": "boy", "x": 1080, "stand_off": 124, "choices": ["food", "water", "time"], "answer": "time"},
+		{"id": "bags", "x": 1470, "choices": ["water", "carry", "toy"], "answer": "carry"},
+		{"id": "door", "x": 1741, "choices": ["gift", "bell"], "answer": "gift"},
+		{"id": "tree", "x": 2170, "choices": ["toy", "tree", "food"], "answer": "tree"}
 	]
 }

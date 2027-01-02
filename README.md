@@ -22,10 +22,52 @@ godot --headless res://tests/test_runner.tscn  # exits with 1 if anything fails
 
 | Path | What it holds |
 |---|---|
-| `data/khair_street.json` | The place: its width, houses, and who stands where |
+| `data/world.json` | The places, in walking order |
+| `data/khair_street.json`, `data/our_ground.json` | One place each: its width, buildings, and who or what stands where |
+| `data/building.json` | Pieces for the garden and play area, their price and the bonus |
 | `data/strings.csv` | Every word on screen. Add a column to add a language |
 | `assets/art/` | SVG art, imported at 3x so it stays sharp |
 | `scenes/`, `scripts/` | Screens and their behaviour |
 | `scripts/game.gd` | What the game remembers (autoloaded as `Game`) |
 
-Fonts: Baloo Bhaijaan 2, under the SIL Open Font License (`assets/fonts/OFL.txt`).
+Fonts: Baloo Bhaijaan 2, plus Noto Naskh Arabic cut down to honorifics such as ﷺ. Both use the SIL Open Font License
+(see `assets/fonts/`).
+
+## How a helping moment works
+
+Each spot in `data/khair_street.json` lists its `choices` and the right `answer`. Prices are in `data/helps.json`.
+A wrong choice costs nothing and shows a clue (`NEED_<ID>_NOT_<HELP>` in `strings.csv`). A right one lights that
+spot's lantern and brightens the street. At least half of the street can always be helped with no coins.
+
+The game never awards points for reward from Allah, and has no leaderboard. The hadith lines are paraphrased and
+**must be checked by a scholar before release**.
+
+Progress is saved on the device only, in `user://progress.json`.
+
+## Jobs
+
+Cleaning the street pays 8 coins plus a community bonus of 5, once a day (`data/street_cleaning.json`). That is always
+enough to pay for every help on the street; a test fails if a price change ever breaks this.
+
+## Building on Our Ground
+
+The garden and the play area have four spots each. A piece costs 2 coins, but every friend helped brings one for free.
+Swapping a piece is always free, and filling the last spot pays a community bonus of 5. What a child builds stays, even
+when a new day starts. New litter appears after each evening, so coins can always be earned.
+
+To add a place, write its file in `data/`, list it in `data/world.json`, and add `PLACE_<ID>` to `strings.csv`.
+
+## Test on an Android phone
+
+1. In Godot, open **Editor > Manage Export Templates** and choose **Download and Install**.
+2. Install Android Studio (it brings the Android SDK), then set the paths to **Java SDK** and **Android SDK** under
+   **Editor Settings > Export > Android**. Godot creates its own debug key.
+3. Turn on USB debugging on the phone, plug it in, and press the Android icon at the top right of the editor.
+
+Or build a file to share: `godot --headless --export-debug Android build/khair-street.apk`
+
+The app asks for no permissions, not even internet. Release signing keys must never be committed.
+
+## Web build
+
+`godot --headless --export-release Web build/web/index.html`, then serve `build/web` from any web server.

@@ -1,0 +1,34 @@
+{
+	"id": "nanis_farm",
+	"width": 2140,
+	"ground": "grass",
+	"hills": [["#d9e39a", 192], ["#e2c65c", 290]],
+	"scenery": [
+		["farm/wheat", 490, 360],
+		["farm/wheat", 590, 360],
+		["farm/wheat", 830, 360],
+		["farm/wheat", 1130, 360],
+		["farm/wheat", 1230, 360],
+		["farm/wheat", 1330, 360],
+		["farm/wheat", 1720, 360],
+		["farm/wheat", 1820, 360],
+		["farm/wheat", 1920, 360],
+		["farm/barn", 350, 366],
+		["farm/barn", 1480, 366],
+		["farm/haystack", 960, 372],
+		["farm/haystack", 1610, 374],
+		["park/tree_far", 2030, 374],
+		["farm/haystack", 1040, 376],
+		["park/tree_near", 800, 392],
+		["park/flowers", 240, 424],
+		["park/flowers", 960, 424],
+		["park/flowers", 1400, 424],
+		["park/flowers", 2000, 424]
+	],
+	"signs": [["SIGN_NANIS_FARM", 130]],
+	"spots": [
+		{"id": "donkey", "x": 620, "stand_off": 140, "choices": ["toy", "shade", "carry"], "answer": "shade"},
+		{"id": "nani", "x": 1180, "stand_off": 150, "choices": ["carry", "food", "toy"], "answer": "carry"},
+		{"id": "lamb", "x": 1760, "stand_off": 150, "choices": ["water", "herd", "food"], "answer": "herd"}
+	]
+}

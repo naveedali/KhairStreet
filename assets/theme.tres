@@ -1,20 +1,24 @@
 [gd_resource type="Theme" load_steps=22 format=3]
 
 [ext_resource type="FontFile" path="res://assets/fonts/BalooBhaijaan2.ttf" id="font"]
+[ext_resource type="FontFile" path="res://assets/fonts/NotoNaskhArabic-Honorifics.ttf" id="honorifics"]
 
 [sub_resource type="FontVariation" id="bold"]
+fallbacks = Array[Font]([ExtResource("honorifics")])
 base_font = ExtResource("font")
 variation_opentype = {
 2003265652: 700
 }
 
 [sub_resource type="FontVariation" id="heavy"]
+fallbacks = Array[Font]([ExtResource("honorifics")])
 base_font = ExtResource("font")
 variation_opentype = {
 2003265652: 800
 }
 
 [sub_resource type="FontVariation" id="body"]
+fallbacks = Array[Font]([ExtResource("honorifics")])
 base_font = ExtResource("font")
 variation_opentype = {
 2003265652: 500
@@ -260,6 +264,22 @@ corner_radius_bottom_right = 28
 corner_radius_bottom_left = 28
 corner_detail = 12
 
+[sub_resource type="StyleBoxFlat" id="sign"]
+content_margin_left = 16.0
+content_margin_top = 0.0
+content_margin_right = 16.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 0.9529, 0.8745, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.549, 0.3294, 0.149, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
 [resource]
 default_font = SubResource("bold")
 default_font_size = 18
@@ -291,6 +311,7 @@ MainButton/styles/hover_pressed = SubResource("main_p")
 MainButton/styles/disabled = SubResource("main_n")
 MainButton/styles/focus = SubResource("focus")
 ChoiceButton/base_type = &"Button"
+ChoiceButton/constants/line_spacing = -8
 ChoiceButton/colors/font_color = Color(0.1098, 0.1686, 0.2, 1)
 ChoiceButton/colors/font_hover_color = Color(0.1098, 0.1686, 0.2, 1)
 ChoiceButton/colors/font_pressed_color = Color(0.1098, 0.1686, 0.2, 1)
@@ -319,6 +340,7 @@ RoundButton/styles/hover_pressed = SubResource("round_p")
 RoundButton/styles/disabled = SubResource("round_n")
 RoundButton/styles/focus = SubResource("focus")
 HeroButton/base_type = &"Button"
+HeroButton/constants/line_spacing = -12
 HeroButton/colors/font_color = Color(0.1098, 0.1686, 0.2, 1)
 HeroButton/colors/font_hover_color = Color(0.1098, 0.1686, 0.2, 1)
 HeroButton/colors/font_pressed_color = Color(0.1098, 0.1686, 0.2, 1)
@@ -368,3 +390,5 @@ NotePanel/base_type = &"PanelContainer"
 NotePanel/styles/panel = SubResource("note")
 CoinPanel/base_type = &"PanelContainer"
 CoinPanel/styles/panel = SubResource("coin")
+SignPanel/base_type = &"PanelContainer"
+SignPanel/styles/panel = SubResource("sign")

@@ -1,0 +1,14 @@
+{
+	"pay": 8,
+	"bonus": 5,
+	"litter": [
+		{"art": "bottle", "x": 0.08, "y": 0.10, "turn": 0},
+		{"art": "paper", "x": 0.28, "y": 0.46, "turn": 12},
+		{"art": "can", "x": 0.43, "y": 0.08, "turn": -80},
+		{"art": "peel", "x": 0.62, "y": 0.74, "turn": 8},
+		{"art": "bottle", "x": 0.70, "y": 0.24, "turn": 70},
+		{"art": "paper", "x": 0.92, "y": 0.06, "turn": -14},
+		{"art": "can", "x": 0.12, "y": 0.84, "turn": 0},
+		{"art": "peel", "x": 0.42, "y": 0.90, "turn": 20}
+	]
+}

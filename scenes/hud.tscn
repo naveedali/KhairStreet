@@ -1,12 +1,22 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/hud.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/safe_area.gd" id="2"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/arrow_left.svg" id="3"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/arrow_right.svg" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/coin_counter.tscn" id="3"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/arrow_left.svg" id="4"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/arrow_right.svg" id="5"]
 
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1")
+
+[node name="Look" type="Button" parent="."]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(180, 56)
+focus_mode = 0
+theme_type_variation = &"ChoiceButton"
+theme_override_font_sizes/font_size = 20
+text = "WHATS_WRONG"
 
 [node name="Safe" type="MarginContainer" parent="."]
 anchors_preset = 15
@@ -25,15 +35,44 @@ theme_override_constants/separation = 12
 mouse_filter = 2
 theme_override_constants/separation = 10
 
+[node name="Coins" parent="Safe/Layout/Top" instance=ExtResource("3")]
+
+[node name="Tag" type="PanelContainer" parent="Safe/Layout/Top"]
+theme_type_variation = &"TagPanel"
+mouse_filter = 2
+
+[node name="Progress" type="Label" parent="Safe/Layout/Top/Tag"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="Gap" type="Control" parent="Safe/Layout/Top"]
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Evening" type="Button" parent="Safe/Layout/Top"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+text = "EVENING"
+focus_mode = 0
+
+[node name="Hint" type="Button" parent="Safe/Layout/Top"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+text = "HINT"
+focus_mode = 0
+
 [node name="Home" type="Button" parent="Safe/Layout/Top"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 50)
 text = "HOME"
 focus_mode = 0
 
-[node name="Gap" type="Control" parent="Safe/Layout/Top"]
-size_flags_horizontal = 3
-mouse_filter = 2
+[node name="Clean" type="Button" parent="Safe/Layout/Top"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+text = "CLEAN_STREET"
+focus_mode = 0
+theme_type_variation = &"MainButton"
 
 [node name="Note" type="PanelContainer" parent="Safe/Layout"]
 unique_name_in_owner = true
@@ -54,10 +93,9 @@ mouse_filter = 2
 [node name="Left" type="Button" parent="Safe/Layout/Bottom"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(88, 88)
-tooltip_text = "WALK_LEFT"
 focus_mode = 0
 theme_type_variation = &"RoundButton"
-icon = ExtResource("3")
+icon = ExtResource("4")
 icon_alignment = 1
 expand_icon = true
 
@@ -68,9 +106,8 @@ mouse_filter = 2
 [node name="Right" type="Button" parent="Safe/Layout/Bottom"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(88, 88)
-tooltip_text = "WALK_RIGHT"
 focus_mode = 0
 theme_type_variation = &"RoundButton"
-icon = ExtResource("4")
+icon = ExtResource("5")
 icon_alignment = 1
 expand_icon = true
