@@ -1,0 +1,19 @@
+{
+	"id": "khair_street",
+	"width": 2560,
+	"start_x": 150,
+	"houses": [
+		["house_a", 0], ["house_b", 190], ["house_c", 390], ["house_d", 560],
+		["house_b", 750], ["house_a", 950], ["house_d", 1140], ["house_c", 1330],
+		["house_a", 1500], ["house_e", 1690], ["house_c", 1900], ["house_b", 2070],
+		["house_d", 2270], ["house_a", 2460]
+	],
+	"spots": [
+		{"id": "plant", "x": 330},
+		{"id": "cat", "x": 690},
+		{"id": "boy", "x": 1080, "stand_off": 124},
+		{"id": "bags", "x": 1470},
+		{"id": "door", "x": 1741},
+		{"id": "tree", "x": 2170}
+	]
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="214" height="296" viewBox="184 84 214 296"><g>
+    <rect x="190" y="112" width="200" height="268" fill="#f8e6c4"></rect><path d="M346 112h44v268h-44z" fill="#e9cfa0"></path>
+    <path d="M184 100h212v16h-212z" fill="#b9530f"></path><path d="M196 100v-14h14v14zM228 100v-14h14v14zM260 100v-14h14v14zM292 100v-14h14v14zM324 100v-14h14v14zM356 100v-14h14v14z" fill="#cf6a26"></path>
+    <path d="M222 236v-60l38-34 38 34v60z" fill="#b9530f"></path><path d="M232 228v-40a12 12 0 0 1 24 0v40zM264 228v-40a12 12 0 0 1 24 0v40z" fill="#ffd88a"></path>
+    <path d="M214 236h92v10h-92z" fill="#8c3d08"></path><path d="M224 246h10l-4 14h-6zM286 246h10v14h-6z" fill="#8c3d08"></path>
+    <path d="M206 380v-84h92v84z" fill="#1f4b5f"></path><path d="M212 374v-72h80v72z" fill="#e3f1f1"></path><path d="M250 302h4v72h-4z" fill="#1f4b5f"></path>
+    <path d="M196 290h112l10 22h-132z" fill="#f5821f"></path><path d="M218 290h22l-2 22h-26zM264 290h22l8 22h-26z" fill="#fff3df"></path>
+  </g></svg>

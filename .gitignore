@@ -2,7 +2,6 @@
 .godot/
 /android/
 /build/
-*.translation
 export_credentials.cfg
 *.keystore
 

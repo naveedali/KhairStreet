@@ -1,0 +1,54 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/sky.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/street/sun.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/art/street/cloud.svg" id="3"]
+
+[sub_resource type="Gradient" id="g"]
+offsets = PackedFloat32Array(0, 0.72)
+colors = PackedColorArray(0.435, 0.765, 0.839, 1, 1, 0.902, 0.722, 1)
+
+[sub_resource type="GradientTexture2D" id="gt"]
+gradient = SubResource("g")
+fill_to = Vector2(0, 1)
+width = 8
+height = 256
+
+[node name="Sky" type="CanvasLayer"]
+script = ExtResource("1")
+layer = -10
+
+[node name="Colour" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("gt")
+expand_mode = 1
+
+[node name="Sun" type="Sprite2D" parent="."]
+position = Vector2(150, 90)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("2")
+
+[node name="Clouds" type="Node2D" parent="."]
+
+[node name="Cloud1" type="Sprite2D" parent="Clouds"]
+modulate = Color(1, 1, 1, 0.85)
+position = Vector2(320, 70)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("3")
+
+[node name="Cloud2" type="Sprite2D" parent="Clouds"]
+modulate = Color(1, 1, 1, 0.85)
+position = Vector2(700, 48)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("3")
+
+[node name="Cloud3" type="Sprite2D" parent="Clouds"]
+modulate = Color(1, 1, 1, 0.85)
+position = Vector2(1050, 96)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3")
