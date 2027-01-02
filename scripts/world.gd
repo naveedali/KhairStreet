@@ -100,7 +100,8 @@ func _enter_close_up(stop: Stop, panel: CanvasLayer) -> void:
 		return
 	var half := get_viewport_rect().size / CLOSE_UP / 2.0
 	var x := clampf(stop.global_position.x, half.x, width - half.x)
-	var y: float = Stop.BASELINE + 14.0 + panel.height() / CLOSE_UP - half.y
+	var lowest := minf(Stop.BASELINE + stop.drop + 14.0, FLOOR)  # Never shows what is under the road.
+	var y: float = lowest + panel.height() / CLOSE_UP - half.y
 	_move_camera(Vector2(x, y), CLOSE_UP)
 
 

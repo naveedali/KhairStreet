@@ -27,7 +27,7 @@ func setup(place_id: String) -> void:
 	for hill: Array in data.get("hills", []):
 		_raise_hill(Color(hill[0]), hill[1])
 	for far: Array in data.get("backdrop", []):
-		_stand(far, FAR_FLOOR)
+		_stand(far, far[2] if far.size() > 2 else FAR_FLOOR)
 	for house: Array in data.get("houses", []):
 		_stand(house, HOUSE_FLOOR)
 	var string := Line2D.new()
@@ -35,6 +35,8 @@ func setup(place_id: String) -> void:
 	string.default_color = Color("#1f4b5f")
 	string.antialiased = true
 	add_child(string)
+	if data.get("river", false):
+		_pour_river()
 	var ground := preload("res://scripts/ground.gd").new()
 	ground.surface = data.get("ground", "pavement")
 	ground.width = width
@@ -130,13 +132,34 @@ func _put_up_pole(x: float) -> void:
 ## Fills the view behind low buildings, up to the distant masjid.
 func _raise_hill(colour: Color, top: float) -> void:
 	var points := PackedVector2Array([Vector2(0.0, FAR_FLOOR)])
-	for x in range(0, int(width) + 1, 25):
+	var steps := ceili(width / 25.0)
+	for step in steps + 1:
+		var x := width * step / steps
 		points.append(Vector2(x, top + sin(x * 0.006 + top) * 12.0))
 	points.append(Vector2(width, FAR_FLOOR))
 	var hill_shape := Polygon2D.new()
 	hill_shape.polygon = points
 	hill_shape.color = colour
 	add_child(hill_shape)
+
+
+## Water behind the near bank.
+func _pour_river() -> void:
+	var water := ColorRect.new()
+	water.color = Color("#5bb4cf")
+	water.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	water.position = Vector2(0.0, 290.0)
+	water.size = Vector2(width, 74.0)
+	add_child(water)
+	for i in int(width / 90.0):
+		var glint := Line2D.new()
+		var at := Vector2(i * 90.0 + 20.0, 303.0 + (i * 37) % 46)
+		glint.points = PackedVector2Array([at, at + Vector2(30.0 + (i * 23) % 34, 0.0)])
+		glint.width = 5.0
+		glint.default_color = Color("#a9e0ec")
+		glint.begin_cap_mode = Line2D.LINE_CAP_ROUND
+		glint.end_cap_mode = Line2D.LINE_CAP_ROUND
+		add_child(glint)
 
 
 func _put_up_sign(text: String, x: float) -> void:
