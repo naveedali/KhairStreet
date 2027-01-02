@@ -196,3 +196,5 @@ NEED_BRIDGE_LEARN,Making a path safe for others is sadaqah.
 NEED_BRIDGE_SOURCE,The planks cost 4 coins.
 NEED_BRIDGE_NOT_FOOD,That won’t fill the gap. What is a bridge made of?
 NEED_BRIDGE_NOT_WATER,There is plenty of water below! What is a bridge made of?
+PLACE_FINISHED,MashaAllah! {place} is shining!
+WORLD_FINISHED,MashaAllah! You helped everyone!

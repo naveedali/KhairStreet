@@ -280,6 +280,23 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="StyleBoxFlat" id="banner"]
+content_margin_left = 36.0
+content_margin_top = 4.0
+content_margin_right = 36.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.8784, 0.5412, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 36
+corner_radius_top_right = 36
+corner_radius_bottom_right = 36
+corner_radius_bottom_left = 36
+corner_detail = 12
+
 [resource]
 default_font = SubResource("bold")
 default_font_size = 18
@@ -392,3 +409,5 @@ CoinPanel/base_type = &"PanelContainer"
 CoinPanel/styles/panel = SubResource("coin")
 SignPanel/base_type = &"PanelContainer"
 SignPanel/styles/panel = SubResource("sign")
+BannerPanel/base_type = &"PanelContainer"
+BannerPanel/styles/panel = SubResource("banner")

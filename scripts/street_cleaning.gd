@@ -16,6 +16,8 @@ func _ready() -> void:
 	%Collect.pressed.connect(Game.go_to.bind("world"))
 	%Pay.text = "+%d" % _job.pay
 	%Bonus.text = "+%d" % _job.bonus
+	%Hero.can_walk = false
+	%Hero.hide()
 	_spread()
 	_count()
 
@@ -37,7 +39,14 @@ func pick_up(piece: BaseButton) -> void:
 	if _in_bin == _job.litter.size():
 		Game.finish_street_cleaning()  # Paid straight away, in case the game is closed here.
 		%Leave.hide()
-		flight.chain().tween_callback(%Result.show)
+		flight.chain().tween_callback(_finish)
+
+
+func _finish() -> void:
+	%Result.show()
+	$Party.celebrate()
+	%Hero.show()
+	%Hero.cheer(4)
 
 
 ## Spreads the litter over the road for any screen shape, clear of the bin.

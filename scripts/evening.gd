@@ -30,9 +30,12 @@ func _everything_is_done() -> bool:
 
 
 func _choose(mission: String) -> void:
+	var first_choice := Game.mission == ""
 	Game.mission = mission
 	Game.save_progress()
 	_show_choice()
+	if first_choice:
+		$Party.celebrate()
 
 
 func _show_choice() -> void:

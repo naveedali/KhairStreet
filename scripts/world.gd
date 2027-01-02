@@ -16,6 +16,8 @@ var nearby: Stop
 var cat := CatFriend.new()
 
 var _building: Plot
+## A place finished during a close-up, to celebrate once the hero is back on the road.
+var _just_finished: Place
 var _camera_tween: Tween
 
 @onready var hero: Hero = $Hero
@@ -23,6 +25,7 @@ var _camera_tween: Tween
 @onready var hud: CanvasLayer = $Hud
 @onready var help_panel: CanvasLayer = $HelpPanel
 @onready var build_panel: CanvasLayer = $BuildPanel
+@onready var party: CanvasLayer = $Party
 
 
 func _ready() -> void:
@@ -115,7 +118,10 @@ func _leave_close_up() -> void:
 	if Game.has_helped("cat"):
 		_let_cat_follow()
 	_move_camera(_walking_view(), 1.0)
-	if _all_done():
+	if _just_finished:
+		_celebrate(_just_finished)
+		_just_finished = null
+	elif _all_done():
 		hud.show_note("NOTE_ALL_HELPED")
 	_notice()
 
@@ -125,13 +131,44 @@ func _on_helped(id: String) -> void:
 		if place.stops.has(id):
 			place.refresh(true)
 			place.light(id)
+			_remember_if_finished(place)
+	var spot: Spot = stops[id]
+	spot.bounce()
+	Confetti.burst(self, spot.global_position - Vector2(0.0, spot.height() * 0.6))
+	hero.cheer()
+	if cat.visible:
+		cat.cheer()
 
 
 func _on_built(plot_id: String, spot: int) -> void:
-	(stops[plot_id] as Plot).refresh(spot)
+	var plot: Plot = stops[plot_id]
+	var was_open := plot.is_open
+	plot.refresh(spot)
 	for place in places:
 		if place.stops.has(plot_id):
 			place.refresh(true)
+			if plot.is_done() and not was_open:
+				_remember_if_finished(place)
+	if plot.is_done() and not was_open:
+		for i in int(Game.building.spots):
+			Confetti.burst(self, plot.global_position + Vector2(plot.spot_x(i), -70.0))
+
+
+func _remember_if_finished(place: Place) -> void:
+	if place.done() == place.stops.size():
+		_just_finished = place
+
+
+## The whole place is bright: a banner, confetti everywhere, and jumping.
+func _celebrate(place: Place) -> void:
+	hud.hide_note()
+	party.celebrate(tr("WORLD_FINISHED") if _all_done() else tr("PLACE_FINISHED").format({"place": place.title()}))
+	hero.cheer(4)
+	if cat.visible:
+		cat.cheer()
+	for stop: Stop in place.stops.values():
+		if stop is Spot:
+			(stop as Spot).bounce()
 
 
 func _let_cat_follow() -> void:
