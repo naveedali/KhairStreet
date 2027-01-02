@@ -134,6 +134,12 @@ func start_new_day() -> void:
 	start_next_morning()
 
 
+## Whether there is anything to lose by starting over.
+func has_progress() -> bool:
+	return coins > 0 or street_is_clean or not helped_ids.is_empty() \
+			or plots.values().any(func(pieces: Array) -> bool: return pieces.any(func(piece: String) -> bool: return piece != ""))
+
+
 ## Forgets everything, as if the game had just been installed.
 func start_over() -> void:
 	plots.clear()

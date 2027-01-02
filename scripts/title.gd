@@ -9,6 +9,10 @@ func _ready() -> void:
 	for hero in _hero_buttons:
 		_hero_buttons[hero].pressed.connect(_choose.bind(hero))
 	%Play.pressed.connect(Game.go_to.bind("world"))
+	%StartOver.visible = Game.has_progress()
+	%StartOver.pressed.connect(_ask_to_start_over)
+	%Keep.pressed.connect(_close_question)
+	%Yes.pressed.connect(_start_over)
 	_choose(Game.hero)
 	%Play.grab_focus()
 	_shape_panel()
@@ -19,6 +23,26 @@ func _choose(hero: String) -> void:
 	for other in _hero_buttons:
 		_hero_buttons[other].set_pressed_no_signal(other == hero)
 	%Hero.wear(hero)
+
+
+func _ask_to_start_over() -> void:
+	%Confirm.show()
+	%Keep.grab_focus()
+
+
+func _close_question() -> void:
+	%Confirm.hide()
+	%Play.grab_focus()
+
+
+## Clears everything except who the child chose to be.
+func _start_over() -> void:
+	var hero := Game.hero
+	Game.start_over()
+	Game.hero = hero
+	Game.save_progress()
+	%StartOver.hide()
+	_close_question()
 
 
 ## Shapes the wavy edge of the side panel to the height of the screen.

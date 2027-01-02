@@ -165,3 +165,8 @@ NEED_LAMB_LEARN,Bringing a little one back to its mother is mercy.
 NEED_LAMB_SOURCE,Inspired by a hadith in Abu Dawud
 NEED_LAMB_NOT_WATER,She won’t drink. She keeps looking over the fence.
 NEED_LAMB_NOT_FOOD,She won’t eat. She keeps looking over the fence.
+START_OVER,Start over
+START_OVER_QUESTION,Start again from the beginning?
+START_OVER_WARNING,"Your coins, your friends and everything you built will be cleared. This can’t be undone."
+START_OVER_YES,"Yes, start over"
+START_OVER_KEEP,Keep my street
