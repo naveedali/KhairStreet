@@ -9,6 +9,7 @@ const SPEED := 320.0
 const STRIDE := 13.0
 const LEG_SWING := 0.42
 const BOB := 5.0
+const JUMP := 34.0
 
 var min_x := 50.0
 var max_x := 1000.0
@@ -23,6 +24,8 @@ var _held := 0.0
 var _target := NAN
 var _on_arrival := Callable()
 var _stride := 0.0
+var _worn := "maryam"
+var _cheer: Tween
 
 @onready var _figure: Node2D = $Figure
 @onready var _legs: Array[Node2D] = [$Figure/LegL, $Figure/LegR]
@@ -33,6 +36,7 @@ func _ready() -> void:
 
 
 func wear(hero: String) -> void:
+	_worn = hero
 	$Figure/Body.texture = load("res://assets/art/people/%s_body.svg" % hero)
 	$Figure/LegL/Art.texture = load("res://assets/art/people/%s_leg_l.svg" % hero)
 	$Figure/LegR/Art.texture = load("res://assets/art/people/%s_leg_r.svg" % hero)
@@ -62,6 +66,31 @@ func face(direction: float) -> void:
 	_figure.scale.x = facing
 
 
+## Arms up and happy jumps. Walking away ends it at once.
+func cheer(jumps := 2) -> void:
+	_stop_cheering()
+	$Figure/Body.texture = load("res://assets/art/people/%s_cheer.svg" % _worn)
+	_cheer = create_tween()
+	for i in jumps:
+		_cheer.tween_property(_figure, "position:y", -JUMP, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		_cheer.tween_property(_figure, "position:y", 0.0, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_cheer.tween_interval(0.7)
+	_cheer.tween_callback(_stop_cheering)
+
+
+func is_cheering() -> bool:
+	return _cheer != null
+
+
+func _stop_cheering() -> void:
+	if _cheer == null:
+		return
+	_cheer.kill()
+	_cheer = null
+	_figure.position.y = 0.0
+	$Figure/Body.texture = load("res://assets/art/people/%s_body.svg" % _worn)
+
+
 func is_walking() -> bool:
 	return can_walk and _direction() != 0.0
 
@@ -74,10 +103,12 @@ func _physics_process(delta: float) -> void:
 		_forget_target()
 	var direction := _direction()
 	if direction == 0.0:
-		_pose(0.0)
+		if not is_cheering():
+			_pose(0.0)
 		if not is_nan(_target):
 			_arrive()
 		return
+	_stop_cheering()
 	face(direction)
 	var next := position.x + direction * SPEED * delta
 	if not is_nan(_target) and (_target - next) * direction <= 0.0:

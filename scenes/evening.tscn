@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/street/night_roofs.svg" id="2"]
 [ext_resource type="Texture2D" path="res://assets/art/street/moon.svg" id="3"]
 [ext_resource type="Script" path="res://scripts/safe_area.gd" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/party.tscn" id="party"]
 
 [node name="Evening" type="Control"]
 layout_mode = 3
@@ -83,3 +84,5 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 62)
 size_flags_horizontal = 4
 theme_type_variation = &"MainButton"
+
+[node name="Party" parent="." instance=ExtResource("party")]

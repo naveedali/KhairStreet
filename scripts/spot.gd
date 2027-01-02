@@ -41,6 +41,17 @@ func show_gone() -> void:
 		_gone.show()
 
 
+## A happy bounce from whoever was just helped.
+func bounce() -> void:
+	if _after == null or drop > 0.0:
+		return  # Bridges stay where they are.
+	var tween := create_tween()
+	for i in 2:
+		tween.tween_property(self, "scale", Vector2(0.96, 1.07), 0.13).set_trans(Tween.TRANS_SINE)
+		tween.tween_property(self, "scale", Vector2(1.03, 0.96), 0.13).set_trans(Tween.TRANS_SINE)
+	tween.tween_property(self, "scale", Vector2.ONE, 0.12)
+
+
 func is_done() -> bool:
 	return Game.has_helped(id)
 

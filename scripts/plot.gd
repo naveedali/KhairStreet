@@ -14,6 +14,9 @@ var chosen := -1:
 		chosen = value
 		queue_redraw()
 
+## Whether it was complete when last drawn.
+var is_open := false
+
 var _bed: Color
 var _pieces: Array[Sprite2D] = []
 
@@ -46,6 +49,7 @@ func refresh(grown := -1) -> void:
 		if i == grown:
 			_pieces[i].scale = Vector2.ZERO
 			create_tween().tween_property(_pieces[i], "scale", Game.ART_SCALE, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	is_open = is_done()
 	queue_redraw()
 
 

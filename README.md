@@ -50,6 +50,11 @@ first. The button only shows when there is something to clear.
 Cleaning the street pays 8 coins plus a community bonus of 5, once a day (`data/street_cleaning.json`). That is always
 enough to pay for every help on the street; a test fails if a price change ever breaks this.
 
+## Celebrations
+
+Every kind act makes the hero jump with arms up, with a small pop of confetti. Finishing a place, a job, a garden or a
+play area showers the screen, and a finished place gets a banner. They never block a tap, and walking ends them.
+
 ## Building on Our Ground
 
 The garden and the play area have four spots each. A piece costs 2 coins, but every friend helped brings one for free.

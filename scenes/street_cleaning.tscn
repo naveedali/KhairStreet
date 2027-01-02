@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" path="res://assets/art/jobs/street_close_up.svg" id="2"]
 [ext_resource type="Texture2D" path="res://assets/art/jobs/bin.svg" id="3"]
 [ext_resource type="Script" path="res://scripts/safe_area.gd" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/party.tscn" id="party"]
+[ext_resource type="PackedScene" path="res://scenes/hero.tscn" id="hero"]
 
 [node name="StreetCleaning" type="Control"]
 layout_mode = 3
@@ -172,3 +174,18 @@ custom_minimum_size = Vector2(0, 62)
 size_flags_horizontal = 4
 theme_type_variation = &"MainButton"
 text = "BACK_TO_STREET"
+
+[node name="Cheerer" type="Control" parent="Result"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Hero" parent="Result/Cheerer" instance=ExtResource("hero")]
+unique_name_in_owner = true
+position = Vector2(-385, -60)
+scale = Vector2(1.25, 1.25)
+
+[node name="Party" parent="." instance=ExtResource("party")]

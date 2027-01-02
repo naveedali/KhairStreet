@@ -18,6 +18,14 @@ func _ready() -> void:
 		add_child(sprite)
 
 
+## A little hop of joy.
+func cheer() -> void:
+	var hop := create_tween()
+	for i in 2:
+		hop.tween_property(self, "position:y", position.y - 16.0, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		hop.tween_property(self, "position:y", position.y, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+
 func _physics_process(delta: float) -> void:
 	if leader == null or not visible:
 		return
