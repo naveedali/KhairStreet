@@ -3,6 +3,8 @@ extends CanvasLayer
 ## A wrong choice costs nothing and gives a clue.
 
 signal closed
+## The child is short of coins and wants to go and earn some.
+signal earn_pressed
 
 var _spot: Spot
 
@@ -11,12 +13,14 @@ func _ready() -> void:
 	hide()
 	%Close.pressed.connect(close)
 	%KeepGoing.pressed.connect(close)
+	%Earn.pressed.connect(earn_pressed.emit)
 
 
 func open(spot: Spot) -> void:
 	_spot = spot
 	%Name.text = _key("NAME")
 	%Message.text = _key("SEE")
+	%Earn.hide()
 	for old in %Choices.get_children():
 		%Choices.remove_child(old)
 		old.queue_free()
@@ -38,10 +42,12 @@ func height() -> float:
 
 
 func choose(help: String) -> void:
+	%Earn.hide()
 	if help != _spot.answer:
 		%Message.text = _key("NOT_" + help.to_upper())
 	elif not Game.give(_spot.id, help):
 		%Message.text = tr("NOT_ENOUGH_COINS").format({"cost": Game.cost_of(help), "have": Game.coins})
+		%Earn.show()
 	else:
 		%Message.text = _key("OK")
 		%Learn.text = _key("LEARN")

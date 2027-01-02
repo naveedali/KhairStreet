@@ -47,7 +47,8 @@ first. The button only shows when there is something to clear.
 
 ## Jobs
 
-Cleaning the street pays 8 coins plus a community bonus of 5, once a day (`data/street_cleaning.json`). That is always
+Cleaning the street pays 8 coins plus a community bonus of 5 (`data/street_cleaning.json`). New litter appears when the
+coins are gone, or too few for something that is left, so there is always a way to earn more. One clean-up is always
 enough to pay for every help on the street; a test fails if a price change ever breaks this.
 
 ## Celebrations
@@ -59,7 +60,7 @@ play area showers the screen, and a finished place gets a banner. They never blo
 
 The garden and the play area have four spots each. A piece costs 2 coins, but every friend helped brings one for free.
 Swapping a piece is always free, and filling the last spot pays a community bonus of 5. What a child builds stays, even
-when a new day starts. New litter appears after each evening, so coins can always be earned.
+when a new day starts. New litter also appears after each evening.
 
 To add a place, write its file in `data/`, list it in `data/world.json`, and add `PLACE_<ID>` to `strings.csv`.
 

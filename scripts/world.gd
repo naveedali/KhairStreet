@@ -18,6 +18,7 @@ var cat := CatFriend.new()
 var _building: Plot
 ## A place finished during a close-up, to celebrate once the hero is back on the road.
 var _just_finished: Place
+var _tell_about_litter := false
 var _camera_tween: Tween
 
 @onready var hero: Hero = $Hero
@@ -52,6 +53,9 @@ func _ready() -> void:
 	build_panel.closed.connect(_leave_close_up)
 	Game.helped.connect(_on_helped)
 	Game.built.connect(_on_built)
+	Game.litter_returned.connect(_on_litter_returned)
+	help_panel.earn_pressed.connect(Game.go_to.bind("street_cleaning"))
+	build_panel.earn_pressed.connect(Game.go_to.bind("street_cleaning"))
 	get_viewport().size_changed.connect(_aim_camera)
 	cat.leader = hero
 	cat.position = Vector2(hero.position.x - CatFriend.GAP, CAT_Y)
@@ -123,6 +127,9 @@ func _leave_close_up() -> void:
 		_just_finished = null
 	elif _all_done():
 		hud.show_note("NOTE_ALL_HELPED")
+	elif _tell_about_litter:
+		hud.show_note("NOTE_EARN_AGAIN")
+	_tell_about_litter = false
 	_notice()
 
 
@@ -152,6 +159,12 @@ func _on_built(plot_id: String, spot: int) -> void:
 	if plot.is_done() and not was_open:
 		for i in int(Game.building.spots):
 			Confetti.burst(self, plot.global_position + Vector2(plot.spot_x(i), -70.0))
+
+
+func _on_litter_returned() -> void:
+	_tell_about_litter = true
+	for place in places:
+		place.refresh()
 
 
 func _remember_if_finished(place: Place) -> void:
