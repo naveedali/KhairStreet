@@ -140,3 +140,28 @@ NEED_BIRDS_LEARN,Even the smallest creatures are in our care.
 NEED_BIRDS_SOURCE,The seeds cost 2 coins.
 NEED_BIRDS_NOT_TOY,"They hop around it, still looking for a meal."
 NEED_BIRDS_NOT_CARRY,"They flutter away, then come back to the empty table."
+PLACE_NANIS_FARM,Nani’s Farm
+SIGN_NANIS_FARM,Nani’s Farm
+HELP_SHADE,Lead to shade
+HELP_HERD,Guide her home
+NEED_DONKEY_NAME,The hot donkey
+NEED_DONKEY_SEE,"He is standing in the sun, and he is panting."
+NEED_DONKEY_OK,He sighs happily under the cool tree.
+NEED_DONKEY_LEARN,"Animals can’t ask for help in words, so we look carefully."
+NEED_DONKEY_SOURCE,Kindness cost you nothing.
+NEED_DONKEY_NOT_TOY,He is too hot to play. Where is it cool?
+NEED_DONKEY_NOT_CARRY,He is much too heavy! Where is it cool?
+NEED_NANI_NAME,Nani
+NEED_NANI_SEE,The water bucket is so heavy that she has to stop.
+NEED_NANI_OK,"“What strong arms, and what a kind heart!”"
+NEED_NANI_LEARN,The Prophet ﷺ helped with the work at home.
+NEED_NANI_SOURCE,From a hadith in Bukhari
+NEED_NANI_NOT_FOOD,"“Thank you, dear, but this bucket is the trouble.”"
+NEED_NANI_NOT_TOY,"“How sweet, dear, but this bucket is the trouble.”"
+NEED_LAMB_NAME,The little lamb
+NEED_LAMB_SEE,“Baa!” Her mother is on the other side of the fence.
+NEED_LAMB_OK,She squeezes up to her mother and stops crying.
+NEED_LAMB_LEARN,Bringing a little one back to its mother is mercy.
+NEED_LAMB_SOURCE,Inspired by a hadith in Abu Dawud
+NEED_LAMB_NOT_WATER,She won’t drink. She keeps looking over the fence.
+NEED_LAMB_NOT_FOOD,She won’t eat. She keeps looking over the fence.

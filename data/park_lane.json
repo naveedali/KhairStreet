@@ -2,7 +2,7 @@
 	"id": "park_lane",
 	"width": 1900,
 	"ground": "grass",
-	"hills": true,
+	"hills": [["#b9d8a4", 192]],
 	"scenery": [
 		["park/cottages", 300, 318],
 		["park/cottages", 1290, 322],

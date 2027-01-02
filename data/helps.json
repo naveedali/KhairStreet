@@ -9,5 +9,7 @@
 	"tree": {"cost": 5},
 	"rope": {"cost": 4},
 	"look": {"cost": 0},
-	"seeds": {"cost": 2}
+	"seeds": {"cost": 2},
+	"shade": {"cost": 0},
+	"herd": {"cost": 0}
 }
