@@ -1,0 +1,30 @@
+{
+	"id": "riverbank",
+	"width": 2140,
+	"ground": "grass",
+	"river": true,
+	"backdrop": [["mountains", 0, 312], ["mountains", 954, 312], ["mountains", 1908, 312]],
+	"scenery": [
+		["river/boat", 420, 346],
+		["river/boat", 1290, 340],
+		["river/duck", 800, 350],
+		["river/duck", 880, 344],
+		["river/duck", 1880, 350],
+		["river/reeds", 300, 372],
+		["river/reeds", 720, 370],
+		["river/reeds", 1380, 372],
+		["river/reeds", 1960, 372],
+		["park/tree_near", 1240, 380],
+		["park/tree_far", 2040, 376],
+		["park/flowers", 250, 424],
+		["park/flowers", 820, 424],
+		["park/flowers", 1310, 424],
+		["park/flowers", 1900, 424]
+	],
+	"signs": [["SIGN_RIVERBANK", 130]],
+	"spots": [
+		{"id": "turtle", "x": 560, "stand_off": 140, "choices": ["food", "free", "toy"], "answer": "free"},
+		{"id": "hamza", "x": 1060, "stand_off": 124, "choices": ["guide", "toy", "water"], "answer": "guide"},
+		{"id": "bridge", "x": 1600, "stand_off": 180, "choices": ["food", "water", "plank"], "answer": "plank", "drop": 108}
+	]
+}

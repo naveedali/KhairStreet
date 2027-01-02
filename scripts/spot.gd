@@ -15,6 +15,7 @@ func setup(data: Dictionary) -> void:
 	id = data.id
 	name = id.to_pascal_case()
 	stand_off = data.get("stand_off", stand_off)
+	drop = data.get("drop", drop)
 	choices.assign(data.choices)
 	answer = data.answer
 	position = Vector2(data.x, BASELINE)
@@ -46,7 +47,7 @@ func is_done() -> bool:
 
 func height() -> float:
 	var picture := _after if is_done() or _before == null else _before
-	return picture.texture.get_height() * picture.scale.y
+	return picture.texture.get_height() * picture.scale.y - drop
 
 
 func _picture(state: String) -> Sprite2D:
@@ -54,6 +55,6 @@ func _picture(state: String) -> Sprite2D:
 	if not ResourceLoader.exists("res://assets/art/%s.svg" % path):
 		return null  # The red door has nothing beside it until a gift is left.
 	var sprite := Game.art(path)
-	sprite.offset.y = -sprite.texture.get_height() / 2.0
+	sprite.offset.y = drop / sprite.scale.y - sprite.texture.get_height() / 2.0
 	add_child(sprite)
 	return sprite

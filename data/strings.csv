@@ -170,3 +170,29 @@ START_OVER_QUESTION,Start again from the beginning?
 START_OVER_WARNING,"Your coins, your friends and everything you built will be cleared. This can’t be undone."
 START_OVER_YES,"Yes, start over"
 START_OVER_KEEP,Keep my street
+PLACE_RIVERBANK,The Riverbank
+SIGN_RIVERBANK,The Riverbank
+HELP_GUIDE,Show the way
+HELP_FREE,Free her with a grown-up
+HELP_PLANK,Mend it
+NEED_TURTLE_NAME,The turtle
+NEED_TURTLE_SEE,An old net is wrapped around her shell.
+NEED_TURTLE_OK,"Snip, snip! She blinks at you and paddles her feet."
+NEED_TURTLE_LEARN,Tricky rescues are safest with a grown-up. Asking for help is wise.
+NEED_TURTLE_SOURCE,You kept the net out of the river too.
+NEED_TURTLE_NOT_FOOD,She can’t stretch her neck to eat. What is holding her?
+NEED_TURTLE_NOT_TOY,She can’t move to play. What is holding her?
+NEED_HAMZA_NAME,Hamza the traveller
+NEED_HAMZA_SEE,He turns his map upside down. “Is this the road to the masjid?”
+NEED_HAMZA_OK,“Now I’ll be there in time. JazakAllah khair!”
+NEED_HAMZA_LEARN,Showing someone the way is sadaqah.
+NEED_HAMZA_SOURCE,From a hadith in Tirmidhi
+NEED_HAMZA_NOT_TOY,“That’s kind! But I still don’t know the way.”
+NEED_HAMZA_NOT_WATER,“I have a full bottle. But I don’t know the way.”
+NEED_BRIDGE_NAME,The footbridge
+NEED_BRIDGE_SEE,Two planks are missing. Someone could trip here.
+NEED_BRIDGE_OK,"Tap, tap, tap! Baba Rahim held the nails for you."
+NEED_BRIDGE_LEARN,Making a path safe for others is sadaqah.
+NEED_BRIDGE_SOURCE,The planks cost 4 coins.
+NEED_BRIDGE_NOT_FOOD,That won’t fill the gap. What is a bridge made of?
+NEED_BRIDGE_NOT_WATER,There is plenty of water below! What is a bridge made of?

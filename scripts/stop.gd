@@ -7,6 +7,8 @@ const BASELINE := 432.0
 var id := ""
 ## How far from it the hero stands.
 var stand_off := 114.0
+## How far its picture reaches below the baseline, for things that cross the road.
+var drop := 0.0
 ## Text for the button that appears when the hero is near.
 var invitation := "WHATS_WRONG"
 

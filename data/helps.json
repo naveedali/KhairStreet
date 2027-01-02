@@ -11,5 +11,8 @@
 	"look": {"cost": 0},
 	"seeds": {"cost": 2},
 	"shade": {"cost": 0},
-	"herd": {"cost": 0}
+	"herd": {"cost": 0},
+	"guide": {"cost": 0},
+	"free": {"cost": 0},
+	"plank": {"cost": 4}
 }
